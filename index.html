@@ -465,6 +465,12 @@ select.alloc{max-width:230px;padding:3px 6px;font-size:12px;min-height:0}.allocm
 .saacts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;justify-content:space-between;margin-top:12px}.saacts select{min-width:240px}
 
 @media print{body.printcard #printArea{font:inherit}.saprint{padding:0}.sapair{display:flex;width:171.2mm;border:.2mm solid #999}.sapair .idcard{border-radius:0;box-shadow:none;zoom:1!important}.sapair .idcard+.idcard{border-left:.25mm dashed #777}.sahelp{font:8pt Arial,sans-serif;color:#444;margin:4mm 0 0;max-width:171mm}body.printcard{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card);font:600 12px/1.5 var(--f-mono,monospace);text-align:center;color:var(--ink)}
+.htsearch{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--card)}.htsearch:focus-within{border-color:var(--navy)}.htsearch>span{font-size:20px;color:var(--ink-2)}.htsearch input{flex:1;border:0;outline:0;background:none;font-size:17px;padding:10px 0;min-width:0}
+.httoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.htkeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 18px}.htkeys>div{display:flex;align-items:center;gap:4px;font-size:14px}.htkeys span{margin-left:8px;color:var(--ink-2)}
+.htsec h2{display:flex;align-items:center;gap:10px}.htsec h2 .btn{margin-left:auto}.htico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--navy) 12%,transparent);color:var(--navy);font-size:16px}
+.htch{border-top:1px solid var(--line-2)}.htch>summary{cursor:pointer;padding:11px 4px;font-weight:600;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}.htch>summary::before{content:'▸';color:var(--ink-2);transition:transform .15s}.htch[open]>summary::before{transform:rotate(90deg)}.htch>summary::-webkit-details-marker{display:none}
+.htc{padding:0 4px 12px 22px;font-size:14px;line-height:1.55}.htc ol,.htc ul{margin:4px 0;padding-left:20px}.htc li{margin:3px 0}.htc p{margin:4px 0}mark.hm{background:color-mix(in srgb,#ffd400 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .ieset{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 6px;font-size:13px}.ieset label{display:flex;gap:6px;align-items:center}
 .paiet td{vertical-align:top}.paiet .pst{white-space:normal}
 .gapdet>td>.gaprep{width:0;min-width:100%;box-sizing:border-box}
@@ -513,6 +519,7 @@ select.alloc{max-width:230px;padding:3px 6px;font-size:12px;min-height:0}.allocm
       <span class="savestate" id="saveState"></span>
       <button class="btn" id="appsOrg" type="button" title="Organiser les tuiles">✎ Organiser les tuiles</button>
       <button class="btn" id="searchBtn" type="button" title="Rechercher partout (Ctrl+K)" aria-label="Rechercher partout"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:block"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="btn" id="helpBtn" type="button" title="Aide de cet outil (F1 ou ?)" aria-label="Aide">?</button>
       <button class="btn syncp" id="syncPill" type="button" title="État de l’enregistrement"><i></i><span>…</span></button>
       <button class="btn" id="themeBtn" type="button" aria-label="Changer de thème">◐ Auto</button>
       <button class="btn" id="homeBtn" type="button">Mes missions</button>
@@ -602,6 +609,12 @@ select.alloc{max-width:230px;padding:3px 6px;font-size:12px;min-height:0}.allocm
         <span class="t">Import / Export</span>
         <span class="d">Exporter par type, période et mission ; importer fiches, carnet et sauvegardes.</span>
         <span class="s"></span>
+      </button>
+      <button type="button" class="app" data-app="howto">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17h.01"/></svg></span>
+        <span class="t">How to</span>
+        <span class="d">Mode d’emploi outil par outil, raccourcis et recherche rapide.</span>
+        <span class="s">F1 ou ?</span>
       </button>
       <div class="app soon" aria-disabled="true">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -886,6 +899,25 @@ select.alloc{max-width:230px;padding:3px 6px;font-size:12px;min-height:0}.allocm
   </div>
 
   <div class="safs" id="saFs" hidden role="dialog" aria-modal="true" aria-label="Carte santé en plein écran"><div class="sabar"><button type="button" class="btn small" id="saFsPrint">Imprimer</button><button type="button" class="btn small" id="saFsClose">Fermer</button></div><div class="sabox" id="saFsBox"></div></div>
+  <div class="page" data-page="howto" hidden>
+    <section class="card"><div class="body">
+      <div class="htsearch"><span aria-hidden="true">⌕</span><input id="htQ" type="search" placeholder="Que veux-tu faire ? ex. récup, imprimer carte, barème, PDF…" aria-label="Chercher dans l’aide" autocomplete="off"><kbd>/</kbd></div>
+      <p class="note" id="htCount" style="margin:6px 0 0;min-height:1.2em"></p>
+      <div class="chips httoc" id="htToc"></div>
+    </div></section>
+    <section class="card" id="htKeys"><h2>Raccourcis</h2><div class="body"><div class="htkeys">
+      <div><kbd>Ctrl</kbd>+<kbd>K</kbd><span>Rechercher partout (missions, notes, tirs, MAD, check-lists, aide)</span></div>
+      <div><kbd>F1</kbd> ou <kbd>?</kbd><span>Aide de l’outil en cours</span></div>
+      <div><kbd>/</kbd><span>Chercher dans cette aide</span></div>
+      <div><kbd>↑</kbd><kbd>↓</kbd> + <kbd>Entrée</kbd><span>Choisir un résultat de recherche</span></div>
+      <div><kbd>Entrée</kbd><span>Champ suivant (MAD, carnet de tir)</span></div>
+      <div><kbd>Ctrl</kbd>+<kbd>Entrée</kbd><span>Ajouter la note</span></div>
+      <div><kbd>Échap</kbd><span>Fermer un menu, une fenêtre ou effacer la recherche</span></div>
+      <div><kbd>Ctrl</kbd>+<kbd>P</kbd><span>Imprimer (selon la page : check-list, carte…)</span></div>
+    </div><p class="note" style="margin:8px 0 0">Sur Mac, <kbd>⌘</kbd> remplace <kbd>Ctrl</kbd>.</p></div></section>
+    <div id="htBody"></div>
+  </div>
+
   <div class="page" data-page="exp" hidden>
     <div class="xtabs" role="tablist"><button type="button" role="tab" data-xt="exp" aria-selected="true">⬇ Exporter</button><button type="button" role="tab" data-xt="imp" aria-selected="false">⬆ Importer</button></div>
     <div id="xExp">
@@ -1856,13 +1888,13 @@ function go(n){
   step = n;
   $$('.page').forEach(p => p.hidden = p.dataset.page !== String(n));
   $('#steps').hidden = !(typeof n === 'number' && n >= 1);
-  tool = (n === 'apps' || n === 0) ? null : ['tbc','tbq','tbt'].includes(n) ? n : (['cl','clm','clc','cle'].includes(n) ? 'cl' : ['mad','madm','made'].includes(n) ? 'mad' : ['sum','sumd'].includes(n) ? 'sum' : ['notes','note'].includes(n) ? 'notes' : n === 'tir' ? 'tir' : ['paie','paied'].includes(n) ? 'paie' : n === 'exp' ? 'exp' : n === 'sante' ? 'sante' : 'h');
+  tool = (n === 'apps' || n === 0) ? null : ['tbc','tbq','tbt'].includes(n) ? n : (['cl','clm','clc','cle'].includes(n) ? 'cl' : ['mad','madm','made'].includes(n) ? 'mad' : ['sum','sumd'].includes(n) ? 'sum' : ['notes','note'].includes(n) ? 'notes' : n === 'tir' ? 'tir' : ['paie','paied'].includes(n) ? 'paie' : n === 'exp' ? 'exp' : n === 'sante' ? 'sante' : n === 'howto' ? 'howto' : 'h');
   updateNames();
-  $('#homeBtn').hidden = !tool || n === 'h' || tool === 'cl' || n === 'mad' || n === 'sum' || n === 'notes' || n === 'tir' || n === 'exp' || tool === 'paie' || tool === 'sante' || ['tbc','tbq','tbt'].includes(n);
+  $('#homeBtn').hidden = !tool || n === 'h' || tool === 'cl' || n === 'mad' || n === 'sum' || n === 'notes' || n === 'tir' || n === 'exp' || tool === 'paie' || tool === 'sante' || tool === 'howto' || ['tbc','tbq','tbt'].includes(n);
   $('#homeBtn').textContent = tool === 'cl' ? 'Mes check-lists' : tool === 'mad' ? 'Mes MAD' : tool === 'notes' ? 'Mes notes' : tool === 'sum' ? 'Toutes les missions' : 'Mes missions';
   $('#appsBtn').hidden = !tool;
   $('#gearBtn').hidden = true; $('#appsOrg').hidden = n !== 'apps'; if (n !== 'apps' && appsOrg) { appsOrg = false; } $('#brandLogo').hidden = n !== 'apps';
-  const ttl = !tool ? 'Outils Mission' : tool === 'cl' ? 'Check-list voyage' : tool === 'mad' ? 'MAD – mise à disposition' : tool === 'notes' ? 'Notes' : tool === 'tir' ? 'Carnet de tir' : tool === 'paie' ? 'Fiches de paie' : tool === 'sante' ? 'Santé' : tool === 'exp' ? 'Import / Export' : tool === 'tbc' ? 'Connecteurs' : tool === 'tbq' ? 'Couples de serrage' : tool === 'tbt' ? 'Balistique' : tool === 'sum' ? 'Résumé par mission' : 'Heures Mission';
+  const ttl = !tool ? 'Outils Mission' : tool === 'cl' ? 'Check-list voyage' : tool === 'mad' ? 'MAD – mise à disposition' : tool === 'notes' ? 'Notes' : tool === 'tir' ? 'Carnet de tir' : tool === 'paie' ? 'Fiches de paie' : tool === 'sante' ? 'Santé' : tool === 'howto' ? 'How to' : tool === 'exp' ? 'Import / Export' : tool === 'tbc' ? 'Connecteurs' : tool === 'tbq' ? 'Couples de serrage' : tool === 'tbt' ? 'Balistique' : tool === 'sum' ? 'Résumé par mission' : 'Heures Mission';
   document.querySelector('.wrap').classList.toggle('widewrap', n === 'madm');
   $('#appTitle').textContent = ttl; document.title = ttl;
   if (['tbc','tbq','tbt'].includes(n)) openTB(n);
@@ -1889,6 +1921,7 @@ function go(n){
   if (n === 'paied') { renderPAIED(); autoLabel($('[data-page=paied]')); }
   if (n === 'exp') renderEXP();
   if (n === 'sante') renderSANTE();
+  if (n === 'howto') renderHOWTO();
   $$('#steps button').forEach(b => {
     const k = +b.dataset.go; b.setAttribute('aria-current', k === n ? 'step' : 'false');
     b.classList.toggle('done', typeof n === 'number' && k < n);
@@ -4572,6 +4605,95 @@ $('#saPrint').addEventListener('click', () => { renderCard(); const c = $('#saCa
   setTimeout(() => { try { window.print(); } catch(e) { saveState('Impression bloquée ici : utilise le fichier ou le site en ligne.'); } setTimeout(off, 1500); }, 50); });
 $('#saProfil').addEventListener('click', () => { backTo = 'sante'; go(0); });
 
+/* ===================== Outil 10 : How to (aide didactique, recherche rapide) ===================== */
+const HK = s => `<kbd>${s}</kbd>`;
+const HOWTO = [
+ { id: 'start', name: 'Démarrer', ico: '★', open: '', intro: 'Les bases à connaître avant d’utiliser les outils.', ch: [
+  { t: 'Remplir ton profil (une seule fois)', kw: 'profil nom prénom naissance salaire brut régime horaire 36 plafond', h: `<ol><li>Sur la <b>page principale</b>, clique sur le <b>bouton d’état</b> en haut (la pastille qui indique où sont enregistrées tes données).</li><li>Remplis nom, prénom, date de naissance, salaire brut, régime (temps plein…), horaire hebdomadaire (36 h) et plafond d’heures sup (180 h).</li><li>Clique sur <b>Enregistrer et revenir</b>.</li></ol><p>Ces infos servent à toutes les missions, aux fiches de paie et à la carte santé.</p>` },
+  { t: 'Où sont mes données ? (dossier db)', kw: 'données db dossier sauvegarde stockage confidentialité brave chrome edge', h: `<p>Tout reste <b>chez toi</b> : rien n’est envoyé sur Internet.</p><ul><li><b>Avec le dossier db</b> (conseillé) : Heures Mission → <i>Données &amp; import</i> → <b>Connecter le dossier db</b>. Tout est enregistré dans un dossier de ton ordinateur (Brave, Chrome ou Edge).</li><li><b>Sans dossier</b> : les données sont gardées dans ce navigateur uniquement.</li><li><b>Sauvegarde</b> : <i>Télécharger une sauvegarde</i> (fichier .json), à restaurer avec <i>Restaurer une sauvegarde…</i>.</li></ul>` },
+  { t: 'Le nom de mission relie tout', kw: 'nom mission lien relier résumé', h: `<p>Utilise <b>le même nom de mission</b> dans Heures Mission, la check-list, la MAD, le carnet de tir et les notes : l’outil <b>Résumé</b> regroupe alors tout ce qui concerne cette mission.</p>` },
+  { t: 'Naviguer', kw: 'navigation retour accueil tuile page principale', h: `<ul><li>La <b>page principale</b> affiche une tuile par outil : clique pour l’ouvrir. <b>✎ Organiser les tuiles</b> permet de les ranger.</li><li><b>⌂ Page principale</b> (en haut) y ramène depuis n’importe quel outil ; <b>Mes missions</b> ouvre la liste des missions.</li><li>Le bouton <b>?</b> en haut ouvre directement l’aide de l’outil où tu te trouves.</li></ul>` },
+  { t: 'Rechercher partout', kw: 'recherche chercher trouver ctrl k loupe', h: `<p>Loupe en haut ou ${HK('Ctrl')} + ${HK('K')} : tape un mot (mission, ville, arme, PN, texte d’une note…). Les flèches ${HK('↑')} ${HK('↓')} puis ${HK('Entrée')} ouvrent le résultat. L’aide apparaît aussi dans les résultats.</p>` } ] },
+ { id: 'h', name: 'Heures Mission', ico: '⏱', open: 'heures', intro: 'Encoder une mission jour par jour, calculer les heures sup, la récup et la rémunération, sortir les annexes Excel.', ch: [
+  { t: 'Créer une mission', kw: 'nouvelle mission créer pays ville dates client cf type', h: `<ol><li><b>+ Nouvelle mission</b>.</li><li>Étape <b>1 · Mission</b> : nom, pays, ville, dates de départ et retour, type, client, CF… puis <b>Suivant : heures</b>.</li></ol>` },
+  { t: 'Encoder les heures jour par jour', kw: 'heures jour début fin déplacement attente remplir vides effacer', h: `<ul><li>Pour chaque jour : début, fin, temps de déplacement et d’attente.</li><li><b>Remplir les vides</b> met l’horaire par défaut (à régler à côté du bouton) sur les jours vides.</li><li><b>Effacer les heures</b> remet tout à zéro.</li><li>Puis <b>Calculer le résultat</b>.</li></ul>` },
+  { t: 'Paiement ou récupération', kw: 'paiement récup récupération payé coefficient heures sup rémunération brut barème', h: `<ul><li><b>Tout payé</b> ou <b>Payé + récupération</b> (indique les heures à récupérer, après coefficient).</li><li>Le cadre de résultat montre : heures prestées − horaire FN = heures sup × coefficient (− récup) = heures payées en plus.</li><li><b>Salaire de référence</b> : le barème SETCa selon ton âge et ta catégorie (si le barème et une fiche sont chargés), sinon le brut du profil.</li><li>Rémunération = salaire × jours ÷ 30,4 ÷ horaire FN × heures sup × coefficient.</li></ul>` },
+  { t: 'Contrôles automatiques', kw: 'contrôle règle politique voyage plafond fiscal 180 cp 209 réduction', h: `<ul><li>Si la <b>politique voyage</b> est chargée (Fiches de paie), ses règles sont vérifiées et affichées en avertissement.</li><li><b>Plafond fiscal</b> des heures sup (180 h, CP 209) : l’app montre combien d’heures restent avec réduction fiscale et le calcul au-delà.</li></ul>` },
+  { t: 'Annexes Excel et fin', kw: 'excel annexe télécharger terminer v9', h: `<p><b>Télécharger l’Excel</b> produit les annexes au format V9. <b>Terminer ✓</b> enregistre la mission.</p>` },
+  { t: 'Mission comptabilisée', kw: 'comptabilisée payée validée statistiques fiche de paie date', h: `<p>Quand la mission apparaît sur ta fiche de paie, indique-le dans la partie <b>Fiche de paie</b> de l’étape résultat. Seules les missions <b>comptabilisées</b> entrent dans les statistiques ; les autres sont « en attente ».</p>` },
+  { t: 'Importer des feuilles de mission PDF', kw: 'pdf import scan ocr lecture automatique paysage portrait', h: `<ol><li><i>Données &amp; import</i> → <b>Importer des fichiers…</b> (ou un dossier).</li><li>Les PDF, même scannés, sont lus automatiquement hors ligne (portrait ou paysage).</li><li>Vérifie les champs proposés puis <b>Créer la mission</b> (ou <i>Passer ce PDF</i>).</li></ol><p>Si les dates du relevé ne concordent pas, le premier jour pointé est pris comme jour de départ.</p>` },
+  { t: 'Historique et évolution', kw: 'historique graphique évolution statistiques mois trimestre année', h: `<p>La page Heures Mission liste tes missions et montre l’évolution des jours, heures payées et heures récupérées par mois, trimestre, semestre ou année (clique sur un chiffre).</p>` } ] },
+ { id: 'cl', name: 'Check-list voyage', ico: '☑', open: 'cl', intro: 'La liste de ce qu’il faut préparer avant le départ, générée selon la mission.', ch: [
+  { t: 'Créer une check-list', kw: 'nouvelle check-list créer sujets destination pays', h: `<ol><li><b>+ Nouvelle check-list</b>.</li><li>Description : nom de mission, dates, <b>destinations</b> (pays : utile pour les contraintes d’export).</li><li>Sujets de la mission (type, produits, contexte) → <b>Suivant</b> : la liste est générée.</li></ol>` },
+  { t: 'Utiliser la liste', kw: 'cocher ajouter élément catégorie export control alphabétique', h: `<ul><li>Coche au fur et à mesure ; <b>Ajouter</b> un élément libre.</li><li>Les éléments sont classés par catégorie (dont <b>Export control</b>) et toujours triés par ordre alphabétique.</li></ul>` },
+  { t: 'Menu ⋯ (copier, modèle, imprimer)', kw: 'copier réutiliser modèle décocher imprimer supprimer', h: `<p>Le menu <b>⋯</b> permet de copier la liste, la réutiliser pour une autre mission, l’enregistrer comme modèle, tout décocher ou la supprimer. <b>🖨 Imprimer</b> pour une version papier.</p>` },
+  { t: 'Paramétrer la liste type', kw: 'liste type paramétrer catégories éléments importer json rétablir', h: `<p><b>Paramétrer la liste type</b> : gère les catégories et éléments proposés, importe des éléments (.json) ou rétablis la liste d’origine. La politique voyage peut aussi ajouter des éléments.</p>` } ] },
+ { id: 'mad', name: 'MAD', ico: '📦', open: 'mad', intro: 'Mise à disposition : le matériel envoyé, par caisse.', ch: [
+  { t: 'Créer une MAD', kw: 'nouvelle mad créer', h: `<p><b>+ Nouvelle MAD</b> → description (mission, destination, référence) → <b>Créer</b>.</p>` },
+  { t: 'Encoder le matériel', kw: 'ligne pn description caisse poids dimensions statut scanner code barre qr', h: `<ul><li><b>+ Ligne</b> : PN, description, caisse, poids, dimensions, statut.</li><li>${HK('Entrée')} passe au champ suivant.</li><li><b>📷 Scanner</b> lit le code-barres ou le QR code du PN avec la caméra.</li></ul>` },
+  { t: 'Exporter', kw: 'excel exporter', h: `<p>Menu <b>⋯</b> → <b>Exporter en Excel</b>.</p>` } ] },
+ { id: 'sum', name: 'Résumé', ico: '▤', open: 'sum', intro: 'Tout ce qui concerne une mission, au même endroit.', ch: [
+  { t: 'Voir une mission', kw: 'résumé mission fiche pdf exporter', h: `<p>Choisis une mission : heures, check-list, carnet de tir, notes et MAD portant <b>le même nom</b> sont regroupés. <b>Exporter en PDF</b> pour l’imprimer.</p>` } ] },
+ { id: 'notes', name: 'Notes', ico: '✎', open: 'notes', intro: 'Notes libres, reliées si tu veux à une mission.', ch: [
+  { t: 'Écrire une note', kw: 'note écrire ajouter mission ctrl entrée', h: `<p>Écris la note, choisis éventuellement la mission, puis <b>Ajouter la note</b> ou ${HK('Ctrl')} + ${HK('Entrée')}.</p>` } ] },
+ { id: 'tir', name: 'Carnet de tir', ico: '◎', open: 'tir', intro: 'Les tirs effectués, signés par l’examinateur.', ch: [
+  { t: 'En-tête du carnet', kw: 'en-tête tireur formations responsable', h: `<p>Remplis l’en-tête : tireur, formations, responsable.</p>` },
+  { t: 'Ajouter un tir', kw: 'ajouter tir arme essai coups examinateur signature date', h: `<p>Date, arme, essai, nombre de coups, examinateur, signature → <b>Ajouter le tir</b>. ${HK('Entrée')} passe au champ suivant.</p>` },
+  { t: 'Importer / exporter', kw: 'excel coller importer exporter pdf', h: `<p>Menu <b>⋯</b> : importer un fichier Excel, coller des lignes copiées depuis Excel, exporter en Excel ou en PDF.</p>` } ] },
+ { id: 'paie', name: 'Fiches de paie', ico: '€', open: 'paie', intro: 'Analyse de tes fiches : missions payées, impôt, écarts, barème, récap annuel.', ch: [
+  { t: 'Importer une fiche', kw: 'importer fiche pdf choisir garder imprimer', h: `<ol><li><b>Choisir des PDF…</b> (ou glisse-les).</li><li>La lecture se fait dans l’app, hors ligne.</li><li>Case <b>Garder le PDF</b> : pour le rouvrir et l’imprimer plus tard (bouton <b>PDF</b> dans la liste).</li></ol>` },
+  { t: 'Lire « En bref »', kw: 'en bref résumé vert orange rouge', h: `<p>Une phrase par sujet : <span class="pst ok">vert</span> = OK, <span class="pst wa">orange</span> = en attente / à vérifier, <span class="pst ko">rouge</span> = à signaler aux RH. <b>Clique sur une ligne</b> pour ouvrir le détail.</p>` },
+  { t: 'Contrôle des missions', kw: 'contrôle mission écart attendu payé rapport', h: `<ul><li><b>Attendu</b> = rémunération calculée dans Heures Mission ; <b>Payé</b> = lignes « Mission » et « Heures sup. » des fiches pendant la mission.</li><li>Clique sur une mission : l’explication complète (« Pourquoi ce résultat »).</li><li>Missions dans le même mois : la fiche les paie ensemble, l’app vérifie aussi le total.</li></ul>` },
+  { t: 'Attribuer une ligne à la main', kw: 'attribuer manuel ligne mission montant partiel', h: `<p>Dans le détail d’une mission, colonne <b>Attribuer à</b> : choisis la mission (ou « Aucune mission ») et éventuellement un <b>montant partiel</b>. Remets « Auto » pour annuler.</p>` },
+  { t: 'Salaire vs barème', kw: 'barème setca salaire catégorie âge index plan flex jours', h: `<ul><li><b>Charger un barème…</b> (PDF ou Excel SETCa) à chaque indexation, et les anciens pour les fiches passées.</li><li>Comparaison selon ta catégorie (lue sur la fiche), ton âge (méthode SETCa), ton régime, le plan flex, les jours rémunérés et les absences.</li></ul>` },
+  { t: 'Indemnité d’éloignement', kw: 'indemnité éloignement prime année estimation k', h: `<p>Estimation par année (politique voyage nécessaire). Clique sur une année pour le détail du calcul et les réglages (coefficient K, frais par jour).</p>` },
+  { t: 'Récap de l’année', kw: 'récap année in out impôt taux plan flex coût heures récup congé prime gratification absence', h: `<p>Ce qui entre (IN) et sort (OUT), heures de mission, impôt par fiche et estimé sur les missions, <b>coût réel du plan flex</b>, primes, absences et congés pris sur les heures sup. Choisis l’année dans la liste.</p>` },
+  { t: 'Codes et catégories des lignes', kw: 'catégorie code 81lh 1imi 1gr0 846h ligne classée récup récupération congé heures sup contingent', h: `<p>Sur une fiche → <b>Toutes les lignes</b> : clique sur la catégorie pour la changer. Exemples : 1IMI = heures prestées en mission, 81LH = congé pris sur les heures sup (payé), 1GR0 = gratification, 846H = absence raisons familiales.</p>` },
+  { t: 'Politique voyage', kw: 'politique voyage travel policy fichier charger', h: `<p><b>Charger la politique…</b> (fichier .json) : elle reste dans ta db et sert aux contrôles, à l’indemnité d’éloignement et à la check-list.</p>` } ] },
+ { id: 'sante', name: 'Santé', ico: '✚', open: 'sante', intro: 'Les infos utiles en cas d’accident ou d’hospitalisation, et une carte pour le portefeuille.', ch: [
+  { t: 'Remplir tes infos', kw: 'santé groupe sanguin allergies traitement contacts assurance mutuelle ehic', h: `<p>Remplis ce qui est utile : médical, personnes à prévenir, assurances et médecin. La carte se met à jour en direct. Tout reste dans ta db.</p>` },
+  { t: 'Vaccins et rappels', kw: 'vaccin rappel date cocher', h: `<p>Coche tes vaccins et indique la date : le rappel est proposé (modifiable). Les rappels dépassés sont signalés.</p>` },
+  { t: 'Infos locales d’une mission', kw: 'mission urgence ambassade hôpital local', h: `<p>Choisis la mission : numéro d’urgence local, ambassade et hôpital apparaissent au verso.</p>` },
+  { t: 'Imprimer ou montrer la carte', kw: 'imprimer carte plein écran portefeuille', h: `<ul><li><b>Imprimer la carte</b> à 100 % (taille réelle), découpe, plie, plastifie.</li><li><b>Clique sur la carte</b> pour l’afficher en plein écran (pour la montrer depuis le téléphone).</li></ul>` } ] },
+ { id: 'tb', name: 'Outils techniques', ico: '⚙', open: 'tbc', intro: 'Connecteurs, couples de serrage, balistique.', ch: [
+  { t: 'Connecteurs', kw: 'connecteur d38999 8d 851 matrix sim ljt bin', h: `<p>Références D38999, 8D, 851, Matrix, SIM, LJT et décodage du code BIN.</p>` },
+  { t: 'Couples de serrage', kw: 'couple serrage vis matière taille', h: `<p>Couples indicatifs selon la matière et la taille de vis.</p>` },
+  { t: 'Balistique', kw: 'balistique caméra harmonisation', h: `<p>Calculs de balistique, de caméra et d’harmonisation.</p>` } ] },
+ { id: 'exp', name: 'Import / Export', ico: '⇅', open: 'exp', intro: 'Sortir tes données ou en faire entrer.', ch: [
+  { t: 'Exporter', kw: 'exporter télécharger période mission documents', h: `<ol><li><b>Quoi exporter ?</b> (type de données).</li><li><b>Filtrer</b> : période (toutes, cette année, année passée, dates…) et mission.</li><li>Coche les documents puis <b>Télécharger</b>.</li></ol>` },
+  { t: 'Importer', kw: 'importer fiches carnet excel sauvegarde json', h: `<p><b>⬆ Importer</b> : fiches Heures Mission (dossier ou fichiers), carnet de tir (Excel ou lignes collées), ou une sauvegarde .json.</p>` } ] }
+];
+const HTOOL = s => ['cl','clm','cle','clc'].includes(s) ? 'cl' : ['mad','made','madm'].includes(s) ? 'mad' : ['sum','sumd'].includes(s) ? 'sum' : s === 'notes' ? 'notes' : s === 'tir' ? 'tir' : ['paie','paied'].includes(s) ? 'paie' : s === 'sante' ? 'sante' : s === 'exp' ? 'exp' : ['tbc','tbq','tbt'].includes(s) ? 'tb' : [0,1,3,4,'h'].includes(s) ? 'h' : 'start';
+let howFocus = '';
+function renderHOWTO(){
+  $('#htToc').innerHTML = HOWTO.map(T => `<button type="button" class="chip" data-htgo="${T.id}"><span aria-hidden="true">${T.ico}</span> ${T.name}</button>`).join('');
+  $('#htBody').innerHTML = HOWTO.map(T => `<section class="card htsec" id="ht-${T.id}" data-ht="${T.id}"><h2><span class="htico" aria-hidden="true">${T.ico}</span>${T.name}${T.open ? `<button type="button" class="btn small" data-htopen="${T.open}">Ouvrir l’outil →</button>` : ''}</h2>
+    <div class="body"><p class="intro" style="margin:0 0 8px">${T.intro}</p>${T.ch.map((c, i) => `<details class="htch" data-kw="${esc(nrm(T.name + ' ' + c.t + ' ' + c.kw + ' ' + c.h.replace(/<[^>]+>/g, ' ')))}"><summary>${c.t}</summary><div class="htc">${c.h}</div></details>`).join('')}</div></section>`).join('');
+  htFilter();
+  if (howFocus) { const f = howFocus; howFocus = ''; htJump(f); }
+}
+function htJump(id, chap){ if ($('#htQ').value) { $('#htQ').value = ''; htFilter(); } const s = document.getElementById('ht-' + id); if (!s) return; if (chap != null) { const d = s.querySelectorAll('.htch')[chap]; if (d) d.open = true; } else s.querySelectorAll('.htch').forEach(d => d.open = true);
+  setTimeout(() => s.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }
+function htFilter(){ const q = nrm($('#htQ').value.trim()), W = q.split(/\s+/).filter(Boolean); let n = 0;
+  $$('#htBody .htch').forEach(d => { const ok = !W.length || W.every(w => d.dataset.kw.includes(w)); d.hidden = !ok; if (ok) n++; d.open = W.length ? ok : false;
+    const c = d.querySelector('.htc'); c.querySelectorAll('mark.hm').forEach(m => m.replaceWith(m.textContent)); c.normalize();
+    if (W.length && ok) { const tw = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+      for (const t of nodes) { const s = t.textContent, ns = nrm(s); if (ns.length !== s.length) continue; let hits = []; for (const w of W) { let i = ns.indexOf(w); while (i >= 0) { hits.push([i, i + w.length]); i = ns.indexOf(w, i + w.length); } }
+        if (!hits.length) continue; hits.sort((a, b) => a[0] - b[0]); const f = document.createDocumentFragment(); let p = 0; for (const [a, b] of hits) { if (a < p) continue; f.append(s.slice(p, a)); const m = document.createElement('mark'); m.className = 'hm'; m.textContent = s.slice(a, b); f.append(m); p = b; } f.append(s.slice(p)); t.replaceWith(f); } } });
+  $$('#htBody .htsec').forEach(s => s.hidden = W.length > 0 && !s.querySelector('.htch:not([hidden])'));
+  $('#htCount').textContent = W.length ? (n ? `${n} chapitre${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}` : 'Aucun chapitre trouvé. Essaie un autre mot, ou Ctrl+K pour chercher dans tes données.') : '';
+  $('#htToc').hidden = W.length > 0; $('#htKeys').hidden = W.length > 0; }
+$('#htQ').addEventListener('input', htFilter);
+$('#htQ').addEventListener('keydown', e => { if (e.key === 'Escape') { e.target.value = ''; htFilter(); } if (e.key === 'Enter') { const d = $('#htBody .htch:not([hidden])'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } } });
+document.querySelector('[data-page="howto"]').addEventListener('click', e => { const g = e.target.closest('[data-htgo]'), o = e.target.closest('[data-htopen]');
+  if (g) htJump(g.dataset.htgo); else if (o) { const a = o.dataset.htopen; go('apps'); setTimeout(() => { const b = document.querySelector(`[data-app="${a}"]`); if (b) b.click(); }, 0); } });
+function helpOpen(){ howFocus = HTOOL(step); go('howto'); }
+$('#helpBtn').addEventListener('click', helpOpen);
+document.addEventListener('keydown', e => { const typing = e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"]');
+  if (e.key === 'F1') { e.preventDefault(); helpOpen(); }
+  else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?') { e.preventDefault(); helpOpen(); }
+  else if (!typing && e.key === '/' && step === 'howto') { e.preventDefault(); $('#htQ').focus(); } });
+
 /* ===================== Outil 7 : Export ===================== */
 let expMission = 'all';
 const safeName = s => String(s || '').replace(/[^\w-]+/g, '_').replace(/^_+|_+$/g, '') || 'sans_nom';
@@ -4714,7 +4836,7 @@ function renderApps(){
   { const ms = [...st.mads].sort((a,b) => (b.updated||'').localeCompare(a.updated||''))[0]; $('#appMadStat').textContent = ms ? `${ms.title} : ${madTotals(ms).by.ok} / ${ms.rows.length} OK` : ''; }
   $('#appClStat').textContent = next ? `${next.title} : ${clItems(next).filter(i=>i.done).length} / ${clItems(next).length}` : '';
 }
-$('#appsGrid').addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (!b) return; if (b.dataset.app === 'heures') go('h'); if (b.dataset.app === 'cl') go('cl'); if (b.dataset.app === 'mad') go('mad'); if (b.dataset.app === 'sum') go('sum'); if (b.dataset.app === 'notes') go('notes'); if (b.dataset.app === 'tir') go('tir'); if (b.dataset.app === 'paie') go('paie'); if (b.dataset.app === 'exp') go('exp'); if (b.dataset.app === 'sante') go('sante'); if (['tbc','tbq','tbt'].includes(b.dataset.app)) go(b.dataset.app); });
+$('#appsGrid').addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (!b) return; if (b.dataset.app === 'heures') go('h'); if (b.dataset.app === 'cl') go('cl'); if (b.dataset.app === 'mad') go('mad'); if (b.dataset.app === 'sum') go('sum'); if (b.dataset.app === 'notes') go('notes'); if (b.dataset.app === 'tir') go('tir'); if (b.dataset.app === 'paie') go('paie'); if (b.dataset.app === 'exp') go('exp'); if (b.dataset.app === 'sante') go('sante'); if (b.dataset.app === 'howto') go('howto'); if (['tbc','tbq','tbt'].includes(b.dataset.app)) go(b.dataset.app); });
 $('#appsBtn').addEventListener('click', () => { flushNow(); go('apps'); });
 $('#finishBtn').addEventListener('click', () => { flushNow(); $('#homeBtn').click(); });
 { const l = document.createElement('link'); l.rel = 'icon'; l.href = $('#brandLogo').src; document.head.appendChild(l); }
@@ -4736,6 +4858,7 @@ function gsxRender(){
   for (const m of st.mads) { const rows = m.rows.filter(r => hit(r.desc, r.pn, r.box, r.dest)); if (hit(m.title, m.mission, m.ref, m.dest) || rows.length) out.push({ g: 'MAD', t: m.title || 'MAD', s: rows.length ? rows.slice(0, 2).map(r => [r.pn, r.desc].filter(Boolean).join(' – ')).join(' · ') : [m.mission, m.ref].filter(Boolean).join(' · '), go: () => { madId = m.id; go('madm'); } }); }
   for (const t of st.tirs) if (hit(t.arme, t.essai, t.exam, t.mission, t.rem)) out.push({ g: 'Carnet de tir', t: `${t.arme || '—'} · ${cps(t).toLocaleString('fr-BE')} cps`, s: [t.date && dFr(t.date), t.essai, t.mission].filter(Boolean).join(' · '), go: () => { go('tir'); const o = getTir(t.id); if (o) tirForm(o); } });
   for (const n of st.notes) if (hit(n.title, n.body, n.mission)) out.push({ g: 'Notes', t: n.title || (n.body || '').split('\n')[0].slice(0, 60) || 'Note', s: [n.date && dFr(n.date), n.mission, (n.body || '').replace(/\s+/g, ' ').slice(0, 90)].filter(Boolean).join(' · '), go: () => { go('notes'); noteQ = n.title || (n.body || '').slice(0, 20); $('#notesSearch').value = noteQ; renderNOTES(); } });
+  HOWTO.forEach(T => T.ch.forEach((c, i) => { if (hit(T.name, c.t, c.kw)) out.push({ g: 'Aide (How to)', t: c.t, s: T.name, go: () => { go('howto'); htJump(T.id, i); } }); }));
   gsxItems = out.slice(0, 60); gsxSel = 0;
   if (!gsxItems.length) { R.innerHTML = '<div class="gsx-hint">Aucun résultat.</div>'; return; }
   let g = '', h = ''; gsxItems.forEach((it, i) => { if (it.g !== g) { g = it.g; h += `<div class="gsx-cat">${g}</div>`; } h += `<button type="button" class="gsx-it${i === 0 ? ' on' : ''}" data-i="${i}"><b>${hl(it.t)}</b>${it.s ? `<small>${hl(it.s)}</small>` : ''}</button>`; });
