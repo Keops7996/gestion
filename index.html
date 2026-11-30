@@ -914,6 +914,8 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--
       <div><kbd>Ctrl</kbd>+<kbd>Entrée</kbd><span>Ajouter la note</span></div>
       <div><kbd>Échap</kbd><span>Fermer un menu, une fenêtre ou effacer la recherche</span></div>
       <div><kbd>Ctrl</kbd>+<kbd>P</kbd><span>Imprimer (selon la page : check-list, carte…)</span></div>
+      <div><kbd>F11</kbd><span>Plein écran</span></div>
+      <div><kbd>F5</kbd><span>Recharger l’app</span></div>
     </div><p class="note" style="margin:8px 0 0">Sur Mac, <kbd>⌘</kbd> remplace <kbd>Ctrl</kbd>.</p></div></section>
     <div id="htBody"></div>
   </div>
@@ -1615,8 +1617,8 @@ class NDir { constructor(rel, name){ this.rel = rel; this.name = name; this.kind
   [Symbol.asyncIterator](){ return this.entries(); }
   async queryPermission(){ return 'granted'; } async requestPermission(){ return 'granted'; } async isSameEntry(o){ return !!o && o.rel === this.rel; } }
 if (NATIVE) Object.assign(FS, { supported: true,
-  async saved(){ const i = await nativeDB.info(); return new NDir('', i.name); }, async keep(){},
-  async pick(){ const i = await nativeDB.choose(); if (!i) throw new DOMException('Annulé', 'AbortError'); return new NDir('', i.name); },
+  async saved(){ const i = await nativeDB.info(); FS.path = i.dir; return new NDir('', i.name); }, async keep(){},
+  async pick(){ const i = await nativeDB.choose(); if (!i) throw new DOMException('Annulé', 'AbortError'); FS.path = i.dir; return new NDir('', i.name); },
   async allowed(){ return true; } });
 // exe : anciennes fiches PDF gardées dans le navigateur → déplacées dans le dossier db, puis le stockage du navigateur est vidé
 async function nativeCleanup(){ if (!NATIVE || !FS.dir || nativeCleanup.done) return; nativeCleanup.done = true;
@@ -2313,7 +2315,7 @@ function storeUI(msg){
   const s = $('#storeStatus'), btn = $('#dbBtn'), note = $('#storeNote');
   if (Store.mode === 'db') { s.textContent = 'Synchronisé avec ton compte Claude'; btn.hidden = true; return; }
   btn.hidden = !FS.supported;
-  if (FS.dir) { s.textContent = `Dossier « ${FS.name} » connecté · synchronisation automatique`; note.textContent = msg || `Chaque modification est enregistrée aussitôt dans db/ et le dossier est relu toutes les 15 s${FS.last ? ' (dernière lecture ' + FS.last.toLocaleTimeString('fr-BE') + ')' : ''}.`; btn.textContent = 'Changer de dossier'; }
+  if (FS.dir) { s.textContent = FS.path ? `Dossier db : ${FS.path}` : `Dossier « ${FS.name} » connecté · synchronisation automatique`; note.textContent = msg || `Chaque modification est enregistrée aussitôt dans db/ et le dossier est relu toutes les 15 s${FS.last ? ' (dernière lecture ' + FS.last.toLocaleTimeString('fr-BE') + ')' : ''}.`; btn.textContent = 'Changer de dossier'; }
   else if (FS.pending) { armReconnect(); s.textContent = 'Dossier db : accord du navigateur demandé au premier clic'; note.textContent = msg || 'Le navigateur demande ton accord une fois par ouverture. Choisis « Autoriser à chaque visite » s’il le propose : la connexion sera ensuite automatique.'; btn.textContent = 'Reconnecter le dossier db'; }
   else if (FS.supported) { s.textContent = 'Dossier db pas encore créé'; note.textContent = msg || 'Les données restent pour l’instant dans ce navigateur. Clique « Choisir le dossier » et sélectionne le dossier où se trouve ce fichier : un dossier db y est créé automatiquement.'; btn.textContent = 'Choisir le dossier'; }
   else if (navigator.brave && !inFrame()) {
@@ -4652,7 +4654,8 @@ const HK = s => `<kbd>${s}</kbd>`;
 const HOWTO = [
  { id: 'start', name: 'Démarrer', ico: '★', open: '', intro: 'Les bases à connaître avant d’utiliser les outils.', ch: [
   { t: 'Remplir ton profil (une seule fois)', kw: 'profil nom prénom naissance salaire brut régime horaire 36 plafond roulette paramètres réglages', h: `<ol><li>Clique sur la <b>roulette ⚙</b> en haut à droite (disponible sur toutes les pages).</li><li>Remplis nom, prénom, date de naissance, salaire brut, régime (temps plein…), horaire hebdomadaire (36 h) et plafond d’heures sup (180 h).</li><li>Clique sur <b>Enregistrer et revenir</b>.</li></ol><p>Ces infos servent à toutes les missions, aux fiches de paie et à la carte santé.</p>` },
-  { t: 'Où sont mes données ? (dossier db)', kw: 'données db dossier sauvegarde stockage confidentialité brave chrome edge', h: `<p>Tout reste <b>chez toi</b> : rien n’est envoyé sur Internet.</p><ul><li><b>Version Windows (exe)</b> : tout est enregistré automatiquement dans le dossier <b>db</b> à côté du programme, rien dans le navigateur. <i>Connecter le dossier db</i> permet d’en choisir un autre (par ex. ton dossier db existant).</li><li><b>Avec le dossier db</b> (conseillé) : Heures Mission → <i>Données &amp; import</i> → <b>Connecter le dossier db</b>. Tout est enregistré dans un dossier de ton ordinateur (Brave, Chrome ou Edge).</li><li><b>Sans dossier</b> : les données sont gardées dans ce navigateur uniquement.</li><li><b>Sauvegarde</b> : <i>Télécharger une sauvegarde</i> (fichier .json), à restaurer avec <i>Restaurer une sauvegarde…</i>.</li></ul>` },
+  { t: 'Où sont mes données ? (dossier db)', kw: 'données db dossier sauvegarde stockage confidentialité exe windows navigateur', h: `<p>Tout reste <b>chez toi</b> : rien n’est envoyé sur Internet, rien n’est gardé dans un navigateur.</p><ul><li>Toutes les données (missions, profil, notes, check-lists, MAD, tirs, fiches de paie et leurs PDF, réglages) sont enregistrées <b>automatiquement</b> dans le dossier <b>db</b>, à côté du programme.</li><li>Pour utiliser un autre dossier (par ex. ton dossier db existant, ou un dossier synchronisé sur ton cloud) : Heures Mission → <i>Données &amp; import</i> → <b>Changer de dossier</b>. Le choix est retenu.</li><li><b>Sauvegarde</b> : copie simplement le dossier db, ou <i>Télécharger une sauvegarde</i> (.json) pour la restaurer avec <i>Restaurer une sauvegarde…</i>.</li></ul>` },
+  { t: 'Installer et mettre à jour (Windows)', kw: 'installer exe windows mise à jour zip dossier lancer', h: `<ol><li>Dézippe le dossier <b>Outils Mission</b> où tu veux (ex. Documents).</li><li>Lance <b>Outils Mission.exe</b> (épingle-le à la barre des tâches si tu veux).</li><li><b>Mise à jour</b> : remplace le dossier par la nouvelle version en <b>gardant ton dossier db</b> (ou ton dossier choisi) : tes données sont conservées.</li></ol><p>${HK('F11')} plein écran · ${HK('F5')} recharger l’app.</p>` },
   { t: 'Le nom de mission relie tout', kw: 'nom mission lien relier résumé', h: `<p>Utilise <b>le même nom de mission</b> dans Heures Mission, la check-list, la MAD, le carnet de tir et les notes : l’outil <b>Résumé</b> regroupe alors tout ce qui concerne cette mission.</p>` },
   { t: 'Naviguer', kw: 'navigation retour accueil tuile page principale', h: `<ul><li>La <b>page principale</b> affiche une tuile par outil : clique pour l’ouvrir. <b>✎ Organiser les tuiles</b> permet de les ranger.</li><li><b>⌂ Page principale</b> (en haut) y ramène depuis n’importe quel outil ; <b>Mes missions</b> ouvre la liste des missions.</li><li>Le bouton <b>?</b> en haut ouvre directement l’aide de l’outil où tu te trouves.</li></ul>` },
   { t: 'Rechercher partout', kw: 'recherche chercher trouver ctrl k loupe', h: `<p>Loupe en haut ou ${HK('Ctrl')} + ${HK('K')} : tape un mot (mission, ville, arme, PN, texte d’une note…). Les flèches ${HK('↑')} ${HK('↓')} puis ${HK('Entrée')} ouvrent le résultat. L’aide apparaît aussi dans les résultats.</p>` } ] },
