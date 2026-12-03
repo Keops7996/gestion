@@ -471,6 +471,11 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--
 .htsec h2{display:flex;align-items:center;gap:10px}.htsec h2 .btn{margin-left:auto}.htico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--navy) 12%,transparent);color:var(--navy);font-size:16px}
 .htch{border-top:1px solid var(--line-2)}.htch>summary{cursor:pointer;padding:11px 4px;font-weight:600;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}.htch>summary::before{content:'▸';color:var(--ink-2);transition:transform .15s}.htch[open]>summary::before{transform:rotate(90deg)}.htch>summary::-webkit-details-marker{display:none}
 .htc{padding:0 4px 12px 22px;font-size:14px;line-height:1.55}.htc ol,.htc ul{margin:4px 0;padding-left:20px}.htc li{margin:3px 0}.htc p{margin:4px 0}mark.hm{background:color-mix(in srgb,#ffd400 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.cbflt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cbflt select{flex:1;min-width:150px}
+.cbchk{display:grid;place-items:center;cursor:pointer}.cbchk input{width:18px;height:18px;min-height:0;margin:0}
+.cbtray{position:sticky;top:8px;z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--navy);color:var(--navy-ink,#fff);box-shadow:0 8px 24px -12px rgba(0,0,0,.5)}.cbtray span{flex:1 1 220px;min-width:0;font-weight:600;font-size:14px}.cbtray .btn{flex:none;width:auto;background:#fff;color:#111;border-color:#fff}
+.cbdl{display:grid;grid-template-columns:minmax(130px,220px) 1fr;gap:6px 18px;padding:6px 4px;font-size:14px}.cbdl .k{color:var(--ink-2);font-weight:600}.cbdl .v{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.cbdl{grid-template-columns:1fr;gap:0}.cbdl .v{margin-bottom:6px}}
+.cbsum{margin:0 0 10px;padding-left:18px}.cbsum li{margin:2px 0}.cbcmp td,.cbcmp th{vertical-align:top}.cbcmp th .btn{padding:0 6px;min-height:0;margin-left:4px}.cbbest{color:var(--good);font-weight:700}
 .ieset{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 0 6px;font-size:13px}.ieset label{display:flex;gap:6px;align-items:center}
 .paiet td{vertical-align:top}.paiet .pst{white-space:normal}
 .gapdet>td>.gaprep{width:0;min-width:100%;box-sizing:border-box}
@@ -585,6 +590,12 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--
         <span class="t">Santé</span>
         <span class="d">Infos utiles en cas d’accident ou d’hospitalisation à l’étranger, carte à imprimer pour le portefeuille.</span>
         <span class="s" id="appSanteStat"></span>
+      </button>
+      <button type="button" class="app" data-app="cable">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h5a3 3 0 0 1 3 3v4a3 3 0 0 0 3 3h5"/><circle cx="3.5" cy="7" r="1.5"/><circle cx="20.5" cy="17" r="1.5"/><path d="M8 4v6M16 14v6"/></svg></span>
+        <span class="t">Câbles</span>
+        <span class="d">Specs Raychem Spec 55 / 44, PIC et Gore, et comparaison de 2 ou 3 références.</span>
+        <span class="s"></span>
       </button>
       <button type="button" class="app" data-app="tbc">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg></span>
@@ -918,6 +929,20 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--
       <div><kbd>F5</kbd><span>Recharger l’app</span></div>
     </div><p class="note" style="margin:8px 0 0">Sur Mac, <kbd>⌘</kbd> remplace <kbd>Ctrl</kbd>.</p></div></section>
     <div id="htBody"></div>
+  </div>
+
+  <div class="page" data-page="cable" hidden>
+    <section class="card"><div class="body">
+      <div class="htsearch"><span aria-hidden="true">⌕</span><input id="cbQ" type="search" placeholder="Référence ou mot-clé : 55A0811-22-9, M22759/34-20, 44A0111-22, RCN8966-24, E50424, cat6a…" aria-label="Chercher un câble" autocomplete="off"></div>
+      <div class="cbflt"><select id="cbMk" aria-label="Famille"></select><select id="cbTy" aria-label="Type"><option value="">Tous les types</option><option>Fil</option><option>Paire torsadée</option><option>Câble blindé</option><option>Données</option></select><select id="cbAwg" aria-label="AWG"></select></div>
+      <p class="okline" id="cbDec" hidden style="margin:10px 0 0"></p>
+      <p class="note" style="margin:8px 0 0">Tape une référence complète (avec AWG et couleur) pour la décoder, ou filtre la liste. Clique sur une ligne pour toutes les specs, coche jusqu’à 3 références pour les comparer.</p>
+    </div></section>
+    <div class="cbtray" id="cbTray" hidden><span id="cbTrayTxt"></span><button type="button" class="btn small primary" id="cbGoCmp">Voir la comparaison ↓</button><button type="button" class="btn small" id="cbClear">Vider</button></div>
+    <section class="card"><h2>Références <span class="tag" id="cbCount"></span></h2>
+      <div class="tablebox" style="border:0;border-radius:0"><table class="hist paiet"><thead><tr><th style="width:36px">⇄</th><th>Référence</th><th>Fabricant</th><th>Désignation</th><th class="num">AWG</th><th class="num">Ø ext.</th><th class="num">Poids</th><th class="num">Temp.</th></tr></thead><tbody id="cbList"></tbody></table></div></section>
+    <section class="card" id="cbCmpCard"><h2>Comparaison</h2><div class="body" id="cbCmp"></div></section>
+    <p class="note" style="margin:4px 4px 0">Valeurs nominales des catalogues fabricants (TE Raychem catalogue 1654025, fiches PIC et GORE) : à vérifier sur la fiche officielle avant achat ou conception.</p>
   </div>
 
   <div class="page" data-page="exp" hidden>
@@ -1932,13 +1957,13 @@ function go(n){
   step = n;
   $$('.page').forEach(p => p.hidden = p.dataset.page !== String(n));
   $('#steps').hidden = !(typeof n === 'number' && n >= 1);
-  tool = (n === 'apps' || n === 0) ? null : ['tbc','tbq','tbt'].includes(n) ? n : (['cl','clm','clc','cle'].includes(n) ? 'cl' : ['mad','madm','made'].includes(n) ? 'mad' : ['sum','sumd'].includes(n) ? 'sum' : ['notes','note'].includes(n) ? 'notes' : n === 'tir' ? 'tir' : ['paie','paied'].includes(n) ? 'paie' : n === 'exp' ? 'exp' : n === 'sante' ? 'sante' : n === 'howto' ? 'howto' : 'h');
+  tool = (n === 'apps' || n === 0) ? null : ['tbc','tbq','tbt'].includes(n) ? n : (['cl','clm','clc','cle'].includes(n) ? 'cl' : ['mad','madm','made'].includes(n) ? 'mad' : ['sum','sumd'].includes(n) ? 'sum' : ['notes','note'].includes(n) ? 'notes' : n === 'tir' ? 'tir' : ['paie','paied'].includes(n) ? 'paie' : n === 'exp' ? 'exp' : n === 'sante' ? 'sante' : n === 'howto' ? 'howto' : n === 'cable' ? 'cable' : 'h');
   updateNames();
-  $('#homeBtn').hidden = !tool || n === 'h' || tool === 'cl' || n === 'mad' || n === 'sum' || n === 'notes' || n === 'tir' || n === 'exp' || tool === 'paie' || tool === 'sante' || tool === 'howto' || ['tbc','tbq','tbt'].includes(n);
+  $('#homeBtn').hidden = !tool || n === 'h' || tool === 'cl' || n === 'mad' || n === 'sum' || n === 'notes' || n === 'tir' || n === 'exp' || tool === 'paie' || tool === 'sante' || tool === 'howto' || tool === 'cable' || ['tbc','tbq','tbt'].includes(n);
   $('#homeBtn').textContent = tool === 'cl' ? 'Mes check-lists' : tool === 'mad' ? 'Mes MAD' : tool === 'notes' ? 'Mes notes' : tool === 'sum' ? 'Toutes les missions' : 'Mes missions';
   $('#appsBtn').hidden = !tool;
   $('#gearBtn').hidden = n === 0; $('#appsOrg').hidden = n !== 'apps'; if (n !== 'apps' && appsOrg) { appsOrg = false; } $('#brandLogo').hidden = n !== 'apps';
-  const ttl = !tool ? 'Outils Mission' : tool === 'cl' ? 'Check-list voyage' : tool === 'mad' ? 'MAD – mise à disposition' : tool === 'notes' ? 'Notes' : tool === 'tir' ? 'Carnet de tir' : tool === 'paie' ? 'Fiches de paie' : tool === 'sante' ? 'Santé' : tool === 'howto' ? 'How to' : tool === 'exp' ? 'Import / Export' : tool === 'tbc' ? 'Connecteurs' : tool === 'tbq' ? 'Couples de serrage' : tool === 'tbt' ? 'Balistique' : tool === 'sum' ? 'Résumé par mission' : 'Heures Mission';
+  const ttl = !tool ? 'Outils Mission' : tool === 'cl' ? 'Check-list voyage' : tool === 'mad' ? 'MAD – mise à disposition' : tool === 'notes' ? 'Notes' : tool === 'tir' ? 'Carnet de tir' : tool === 'paie' ? 'Fiches de paie' : tool === 'sante' ? 'Santé' : tool === 'howto' ? 'How to' : tool === 'cable' ? 'Câbles' : tool === 'exp' ? 'Import / Export' : tool === 'tbc' ? 'Connecteurs' : tool === 'tbq' ? 'Couples de serrage' : tool === 'tbt' ? 'Balistique' : tool === 'sum' ? 'Résumé par mission' : 'Heures Mission';
   document.querySelector('.wrap').classList.toggle('widewrap', n === 'madm');
   $('#appTitle').textContent = ttl; document.title = ttl;
   if (['tbc','tbq','tbt'].includes(n)) openTB(n);
@@ -1966,6 +1991,7 @@ function go(n){
   if (n === 'exp') renderEXP();
   if (n === 'sante') renderSANTE();
   if (n === 'howto') renderHOWTO();
+  if (n === 'cable') renderCABLE();
   $$('#steps button').forEach(b => {
     const k = +b.dataset.go; b.setAttribute('aria-current', k === n ? 'step' : 'false');
     b.classList.toggle('done', typeof n === 'number' && k < n);
@@ -4649,6 +4675,124 @@ $('#saPrint').addEventListener('click', () => { renderCard(); const c = $('#saCa
   setTimeout(() => { try { window.print(); } catch(e) { saveState('Impression bloquée ici : utilise le fichier ou le site en ligne.'); } setTimeout(off, 1500); }, 50); });
 $('#saProfil').addEventListener('click', () => { backTo = 'sante'; go(0); });
 
+/* ===================== Outil 11 : Câbles (specs Raychem 55 / 44, PIC, Gore, comparaison) ===================== */
+// Données catalogue publiques (fiches fabricants) : valeurs nominales indicatives, à vérifier sur la fiche officielle avant achat.
+const CB_AWG = { 30: ['7/0,10', .06], 28: ['7/0,13', .09], 26: ['19/0,10', .15], 24: ['19/0,13', .25], 22: ['19/0,16', .40], 20: ['19/0,20', .60], 18: ['19/0,25', 1.0], 16: ['19/0,29', 1.25], 14: ['19/0,36', 2.0], 12: ['37/0,32', 3.0], 10: ['37/0,40', 5.0], 8: ['133/0,29', 8.3] };
+const CB_RES = { 26: 41.3, 24: 26.2, 22: 16.2, 20: 9.88, 18: 6.23, 16: 4.81, 14: 3.06, 12: 2.02, 10: 1.26 };   // Ω/1000 ft max à 20 °C, cuivre étamé (fiches TE 44A0111 / 55)
+const CB_COND = { 1: 'Cuivre étamé', 2: 'Cuivre argenté', 3: 'Cuivre nickelé', 4: 'Alliage cuivre haute résistance argenté', 6: 'Alliage cuivre haute résistance nickelé' };
+const CB_COL = ['noir', 'marron', 'rouge', 'orange', 'jaune', 'vert', 'bleu', 'violet', 'gris', 'blanc'];
+const cbT = s => Object.fromEntries(s.split(' ').map(x => { const [a, o, w] = x.split(':'); return [a, [+o, +w]]; }));   // "AWG:OD_in:lb/kft"
+const CB_FAM = [
+ { b: '55A011', mk: 'TE Raychem', fam: 'Spec 55', type: 'Fil', name: 'Fil d’équipement léger, simple paroi (0,15 mm)', ins: 'ETFE modifié réticulé par irradiation', v: 600, cond: { 1: [12, 30], 2: [12, 28], 3: [12, 28], 4: [20, 30], 6: [20, 28] },
+   mil: { 1: 'M22759/32', 2: 'M22759/44', 3: 'M22759/45', 4: 'M22759/33', 6: 'M22759/46' }, t: cbT('30:.024:.66 28:.027:.91 26:.032:1.4 24:.037:2.0 22:.043:2.8 20:.050:4.3 18:.060:6.5 16:.068:8.3 14:.085:13.0 12:.103:19.7 10:.128:31.8 8:.188:58.8') },
+ { b: '55A081', mk: 'TE Raychem', fam: 'Spec 55', type: 'Fil', name: 'Fil airframe, double paroi (0,25 mm)', ins: 'ETFE modifié réticulé par irradiation, double couche', v: 600, cond: { 1: [10, 24], 2: [10, 26], 3: [10, 26], 4: [20, 26], 6: [20, 26] },
+   mil: { 1: 'M22759/34', 2: 'M22759/43', 3: 'M22759/41', 4: 'M22759/35', 6: 'M22759/42' }, t: cbT('26:.040:1.7 24:.045:2.3 22:.050:3.2 20:.058:4.7 18:.070:7.2 16:.077:9.0 14:.094:13.8 12:.111:20.5 10:.134:32.4') },
+ { b: '55A012', mk: 'TE Raychem', fam: 'Spec 55', type: 'Paire torsadée', name: 'Paire torsadée de fils 55A011x', ins: 'ETFE modifié réticulé par irradiation', v: 600, cond: { 1: [8, 30], 2: [8, 28], 4: [20, 30] }, t: cbT('30:.048:1.3 28:.054:1.8 26:.064:2.8 24:.074:4.0 22:.086:5.8 20:.102:8.9 18:.122:13.5 16:.138:17.3 14:.172:26.6 12:.208:40.3 10:.256:64.9 8:.376:120') },
+ { b: '55A082', mk: 'TE Raychem', fam: 'Spec 55', type: 'Paire torsadée', name: 'Paire torsadée de fils 55A081x', ins: 'ETFE modifié réticulé par irradiation, double couche', v: 600, cond: { 1: [10, 26], 2: [10, 26], 4: [20, 26] }, t: cbT('26:.080:3.4 24:.090:4.6 22:.102:6.7 20:.118:9.9 18:.140:14.7 16:.156:18.5 14:.190:28.4 12:.224:42.3 10:.272:66.5') },
+ { b: '55A111', mk: 'TE Raychem', fam: 'Spec 55', type: 'Câble blindé', name: '1 conducteur blindé + gaine (fil 55A011x)', ins: 'ETFE modifié réticulé, blindage tressé, gaine ETFE réticulé', v: 600, cond: { 1: [8, 30], 2: [12, 30], 4: [20, 30] }, t: cbT('30:.057:3.4 28:.060:3.9 26:.065:4.6 24:.070:5.5 22:.076:6.9 20:.084:9.0 18:.094:12.0 16:.102:14.6 14:.119:20.4 12:.137:28.5 10:.161:42.1 8:.223:74.2') },
+ { b: '55A112', mk: 'TE Raychem', fam: 'Spec 55', type: 'Câble blindé', name: '2 conducteurs blindés + gaine (fil 55A011x)', ins: 'ETFE modifié réticulé, blindage tressé, gaine ETFE réticulé', v: 600, cond: { 1: [12, 30], 2: [12, 30], 4: [20, 30] }, t: cbT('30:.081:5.2 28:.087:6.0 26:.097:7.6 24:.107:9.3 22:.119:12.0 20:.135:16.0 18:.155:21.9 16:.171:26.7 14:.205:38.3 12:.243:54.5') },
+ { b: '55A181', mk: 'TE Raychem', fam: 'Spec 55', type: 'Câble blindé', name: '1 conducteur blindé + gaine (fil 55A081x)', ins: 'ETFE modifié réticulé double paroi, blindage tressé, gaine', v: 600, cond: { 1: [10, 26], 2: [10, 26], 4: [20, 26] }, t: cbT('26:.073:5.3 24:.078:6.3 22:.084:7.9 20:.092:10.0 18:.103:13.3 16:.111:16.0 14:.128:22.2 12:.145:30.3 10:.168:45.0') },
+ { b: '55A182', mk: 'TE Raychem', fam: 'Spec 55', type: 'Câble blindé', name: '2 conducteurs blindés + gaine (fil 55A081x)', ins: 'ETFE modifié réticulé double paroi, blindage tressé, gaine', v: 600, cond: { 1: [10, 26], 2: [10, 26], 4: [20, 26] }, t: cbT('26:.113:9.6 24:.123:11.0 22:.135:13.9 20:.151:18.2 18:.173:24.5 16:.189:28.8 14:.225:41.4 12:.259:57.4 10:.308:85.7') },
+ { b: '55PC021', mk: 'TE Raychem', fam: 'Spec 55', type: 'Fil', name: 'Fil airframe 8 mils à procédé contrôlé (Boeing BMS 13-48)', ins: 'ETFE modifié réticulé par irradiation', v: 600, cond: { 1: [10, 24], 4: [10, 24] }, t: cbT('24:.0395:1.98 22:.0455:2.90 20:.0540:4.38 18:.0635:6.59 16:.0710:8.37 14:.0860:12.88 12:.1047:19.73 10:.1290:31.12') },
+ { b: '55PC022', mk: 'TE Raychem', fam: 'Spec 55', type: 'Paire torsadée', name: 'Paire torsadée de fils 55PC021x', ins: 'ETFE modifié réticulé par irradiation', v: 600, cond: { 1: [10, 24], 4: [10, 24] }, t: cbT('24:.079:4.00 22:.091:5.87 20:.108:8.87 18:.127:13.33 16:.142:16.94 14:.172:26.07 12:.209:39.93 10:.258:63.11') },
+ { b: '55PC121', mk: 'TE Raychem', fam: 'Spec 55', type: 'Câble blindé', name: '1 conducteur blindé + gaine (fil 55PC)', ins: 'ETFE modifié réticulé, blindage tressé, gaine', v: 600, cond: { 1: [10, 26], 4: [10, 26] }, t: cbT('26:.064:4.4 24:.069:5.28 22:.075:6.59 20:.083:8.62 18:.093:11.43 16:.100:13.68 14:.116:19.28 12:.135:27.37 10:.159:40.25') },
+ { b: '55PC122', mk: 'TE Raychem', fam: 'Spec 55', type: 'Câble blindé', name: '2 conducteurs blindés + gaine (fil 55PC)', ins: 'ETFE modifié réticulé, blindage tressé, gaine', v: 600, cond: { 1: [10, 26], 4: [10, 26] }, t: cbT('26:.100:7.62 24:.109:9.34 22:.122:12.02 20:.139:16.02 18:.158:21.57 16:.174:26.21 14:.204:37.10 12:.244:53.91 10:.297:83.09') },
+ { b: '44A011', mk: 'TE Raychem', fam: 'Spec 44', type: 'Fil', name: 'Fil primaire 600 V, paroi fine (0,19 mm)', ins: 'Polyalkène réticulé + gaine PVDF réticulé', v: 600, cond: { 1: [10, 30], 2: [10, 30], 4: [20, 30] }, mil: { 1: 'M81044/12', 2: 'M81044/11', 4: 'M81044/13' }, t: cbT('30:.027:.71 28:.030:.96 26:.034:1.4 24:.040:2.0 22:.047:3.0 20:.055:4.5 18:.065:6.8 16:.072:8.6 14:.089:13.2 12:.108:20.0 10:.129:31.1') },
+ { b: '44A021', mk: 'TE Raychem', fam: 'Spec 44', type: 'Fil', name: 'Fil primaire 1000 V (0,28 mm)', ins: 'Polyalkène réticulé + gaine PVDF réticulé', v: 1000, cond: { 1: [8, 30], 2: [8, 30], 4: [20, 30] }, t: cbT('30:.032:.9 28:.035:1.1 26:.040:1.6 24:.046:2.4 22:.054:3.5 20:.062:5.1 18:.073:7.7 16:.081:9.8 14:.098:14.7 12:.117:22.1 10:.146:35.6 8:.206:61.8') },
+ { b: '44A111', mk: 'TE Raychem', fam: 'Spec 44', type: 'Câble blindé', name: '1 conducteur blindé + gaine, 600 V', ins: 'Polyalkène / PVDF réticulés, blindage tressé, gaine', v: 600, cond: { 1: [12, 30], 2: [12, 30], 4: [20, 30] }, t: cbT('30:.061:3.5 28:.063:3.9 26:.065:4.6 24:.072:5.8 22:.079:7.2 20:.089:9.9 18:.103:13.9 16:.110:16.5 14:.127:22.9 12:.146:32.1') },
+ { b: '44A121', mk: 'TE Raychem', fam: 'Spec 44', type: 'Câble blindé', name: '1 conducteur blindé + gaine, 1000 V', ins: 'Polyalkène / PVDF réticulés, blindage tressé, gaine', v: 1000, cond: { 1: [12, 26], 2: [12, 26], 4: [20, 26] }, t: cbT('26:.068:4.6 24:.078:6.5 22:.088:8.3 20:.100:11.7 18:.111:15.2 16:.119:17.9 14:.136:24.3 12:.155:33.3') },
+ { b: '44A181', mk: 'TE Raychem', fam: 'Spec 44', type: 'Câble blindé', name: '1 conducteur blindé + gaine (fil airframe)', ins: 'Polyalkène / PVDF réticulés, blindage tressé, gaine', v: 600, cond: { 1: [12, 24], 2: [12, 24], 4: [20, 24] }, t: cbT('24:.089:7.9 22:.101:10.4 20:.109:12.9 18:.119:16.2 16:.128:18.9 14:.147:26.0 12:.165:35.2') },
+ { b: '44A112', mk: 'TE Raychem', fam: 'Spec 44', type: 'Câble blindé', name: '2 conducteurs blindés + gaine, 600 V', ins: 'Polyalkène / PVDF réticulés, blindage tressé, gaine', v: 600, cond: { 1: [12, 30], 2: [12, 30], 4: [20, 30] }, t: cbT('30:.088:5.8 28:.094:6.6 26:.102:8.1 24:.118:11.3 22:.132:14.5 20:.148:18.8 18:.170:25.7 16:.184:30.2 14:.218:43.2 12:.256:61.5') }
+];
+// câbles de données (une ligne = une référence) : od mm, wt g/m, il = pertes dB / 30 m (100 ft) à 100 MHz
+const CB_DATA = [
+ ...[['E10224', 'Cat5e · 1 paire', 24, 'Cuivre argenté', 200, 4.14, 32, 101, 'Fluoropolymère bleu extrudé'], ['E10424', 'Cat5e · 2 paires', 24, 'Cuivre argenté', 200, 5.28, 49, 82, 'Fluoropolymère bleu extrudé'], ['E6A0824', 'Cat6A · 4 paires', 24, '', 200, 6.99, 79, 75, ''],
+   ['E12224', 'Cat5e · 1 paire', 24, 'Cuivre étamé', 150, 3.71, 24, 78, 'ETFE blanc extrudé'], ['E12424', 'Cat5e · 2 paires', 24, 'Cuivre étamé', 150, 5.28, 34, 78, 'ETFE blanc extrudé'], ['E6A2824', 'Cat6A · 4 paires', 24, '', 150, 6.99, 68, 65, ''],
+   ['E13226', 'Cat5e · 1 paire', 26, 'Alliage cuivre HR argenté', 200, 3.40, 25, 68, 'Ruban PTFE fritté blanc'], ['E13426', 'Cat5e · 2 paires', 26, 'Alliage cuivre HR argenté', 200, 3.99, 29, 68, 'Ruban PTFE fritté blanc'], ['E6A3826', 'Cat6A · 4 paires', 26, '', 200, 5.59, 49, 65, ''],
+   ['E5E1724', 'Cat5e · 2 paires (données 24 + alim. 22 AWG)', 24, 'Cuivre étamé', 150, 5.08, 52, 78, 'ETFE blanc extrudé'], ['E5E3624', 'Cat5e · 2 paires (données 24 + alim. 20 AWG)', 24, 'Alliage HR argenté / cuivre argenté', 200, 6.35, 67, 82, 'Ruban PTFE blanc'],
+   ['E51424', 'Cat5e · 2 paires', 24, 'Alliage cuivre HR argenté', 150, 4.06, 33, 78, ''], ['E51426', 'Cat5e · 2 paires', 26, 'Alliage cuivre HR argenté', 150, 3.48, 27, 65, '']]
+   .map(([r, c, a, co, te, od, wt, lm, j]) => ({ ref: r, mk: 'PIC Wire & Cable', fam: 'PIC Ethernet', type: 'Données', name: c, awg: a, cond: co, temp: te, od, wt, z: 100, len: lm, jk: j, src: 'PIC HSD Product Line' })),
+ { ref: 'E50424', mk: 'PIC Wire & Cable', fam: 'PIC Ethernet', type: 'Données', name: 'Cat5e 100BASE-T · quadrax 2 paires', awg: 24, cond: 'Cuivre argenté', temp: 200, tmin: -55, od: 4.32, wt: 40, z: 100, vop: 69.5, cap: '42,7 pF/m', il: 8.2, bend: 25.4, len: 72, jk: 'FEP bleu translucide', shield: 'Feuille alu/Kapton 100 % + tresse cuivre argenté 85 %', src: 'Fiche PIC E50424' },
+ ...[['GSC-01-85237-VG', 'Cat6A · 4 paires', 24, 9.0, 94.0, 45.0, 5.6], ['GSC-01-85238-VG', 'Cat6A · 4 paires', 24, 9.0, 67.0, 45.0, 5.6], ['RCN8966-24', 'Cat6A · 4 paires', 24, 6.9, 67.0, 13.7, 5.6], ['RCN9034-24', 'Cat6A · 4 paires', 24, 6.6, 62.5, 13.2, 5.6],
+   ['RCN8966-26', 'Cat6A · 4 paires', 26, 5.8, 52.1, 11.6, 6.9], ['RCN9047-26', 'Cat6A · 4 paires', 26, 5.6, 47.6, 10.2, 6.9], ['GSC-01-83134-VG', 'Cat6A · 4 paires', 27, 6.6, 65.0, 33.0, 10.4], ['RCN9034-28', 'Cat6A · 4 paires', 28, 4.6, 37.2, 8.9, 8.8],
+   ['RCN9265-24', 'Cat6A Ultralight · 4 paires', 24, 6.85, 49.0, 13.7, 5.6], ['RCN9265-26', 'Cat6A Ultralight · 4 paires', 26, 5.80, 36.0, 11.6, 6.9],
+   ['GSC-01-83471-00', 'Cat5e · 4 paires', 24, 6.3, 56.0, 30.0, 8.1], ['GSC-01-83472-00', 'Cat5e · 4 paires', 26, 4.9, 49.0, 20.0, 10.0],
+   ['RCN9241', 'Cat8 · 4 paires (22 m max)', 24, 6.6, 59.5, 13.2, null], ['RCN9235-24', 'Cat8 · 4 paires (20 m max)', 24, 6.6, 59.5, 13.2, null], ['RCN9235-26', 'Cat8 · 4 paires (18 m max)', 26, 5.6, 44.65, 11.2, null],
+   ['GSC-03-84608-00', 'Cat5e · 2 paires (quadrax)', 24, 4.1, 33.0, 20.0, 9.4], ['GSC-03-84820-00', 'Cat5e · 2 paires (quadrax)', 26, 3.3, 23.0, 15.0, 13.2]]
+   .map(([r, c, a, od, wt, bend, il]) => ({ ref: r, mk: 'Gore', fam: 'GORE Ethernet', type: 'Données', name: c, awg: a, cond: /GSC-03|9265|9235/.test(r) ? 'Alliage cuivre HR argenté' : /9241/.test(r) ? 'Cuivre argenté' : 'Cuivre argenté ou alliage argenté', temp: 200, tmin: -65, od, wt, z: /Cat8/.test(c) ? '100 (+10/−5)' : '100 ± 10', vop: 80, il, bend,
+     len: /Cat8/.test(c) ? +c.match(/(\d+) m max/)[1] : null, jk: /-VG$/.test(r) ? 'Fluoropolymère blanc ou PU sans halogène noir' : 'Fluoropolymère technique blanc (marquable laser)', omax: /RCN|-VG/.test(r) && !/GSC-03/.test(r), src: 'Fiches GORE Ethernet (4 paires, 2 paires, Cat6A Ultralight)' }))
+];
+const cbW = (fam, c, awg) => { const [oi, lb] = fam.t[awg]; const mil = fam.mil && fam.mil[c];
+  return { ref: `${fam.b}${c}-${awg}`, fam: fam.fam, mk: fam.mk, type: fam.type, name: fam.name, awg: +awg, cond: CB_COND[c], c, b: fam.b, temp: fam.fam === 'Spec 55' && c !== 1 ? 200 : 150, tmin: -65, v: fam.v, ins: fam.ins,
+    od: Math.round(oi * 25.4 * 100) / 100, odIn: oi, wt: Math.round(lb * 1.488 * 100) / 100, lb, str: CB_AWG[awg] && CB_AWG[awg][0], csa: CB_AWG[awg] && CB_AWG[awg][1], res: c === 1 && CB_RES[awg] ? CB_RES[awg] : null,
+    mil: mil ? `${mil}-${awg}` : '', src: fam.fam === 'Spec 55' ? 'TE catalogue 1654025 – SPEC 55' : 'TE catalogue 1654025 – SPEC 44' }; };
+const CB_ALL = (() => { const out = []; for (const f of CB_FAM) for (const [c, [lo, hi]] of Object.entries(f.cond)) for (const a of Object.keys(f.t)) if (+a >= lo && +a <= hi) out.push(cbW(f, +c, a)); return out.concat(CB_DATA.map(d => ({ ...d, odIn: d.od / 25.4, lb: d.wt / 1.488 }))); })();
+// décodage d'une référence saisie : 55A0811-22-92, M22759/34-22-9, 44A0111-20, RCN8966-24…
+function cbDecode(q){ const s = q.toUpperCase().replace(/\s+/g, '');
+  let m = s.match(/^(55PC0?\d{2}|55A\d{3}|44A\d{3})(\d)-(\d{1,2})(?:-(\d{1,3}))?$/);
+  if (!m) { const k = s.match(/^M(22759|81044)\/(\d{1,2})-(\d{1,2})(?:-(\d{1,3}))?$/); if (k) { const mil = `M${k[1]}/${k[2]}`;
+    for (const f of CB_FAM) for (const [c, v] of Object.entries(f.mil || {})) if (v === mil) { m = [s, f.b, c, k[3], k[4]]; break; } if (!m) return { err: `${mil} : pas dans la base (seules les variantes Raychem 55 / 44 correspondantes sont connues).` }; } }
+  if (!m) return null;
+  const f = CB_FAM.find(x => x.b === m[1]); if (!f) return { err: `Famille ${m[1]}x inconnue dans la base.` };
+  const c = +m[2]; if (!CB_COND[c] || !f.cond[c]) return { err: `${m[1]}${c} : variante de conducteur ${c} non disponible pour cette famille.` };
+  const [lo, hi] = f.cond[c]; if (!f.t[m[3]] || +m[3] < lo || +m[3] > hi) return { err: `${m[3]} AWG non disponible pour ${m[1]}${c} (de ${hi} à ${lo} AWG dans la base).` };
+  const w = cbW(f, c, m[3]); let col = '';
+  if (m[4]) { const d = m[4].split('').map(Number); col = d.map((x, i) => (i ? (i === 1 ? ' avec bande ' : ' et ') : '') + (CB_COL[x] || '?')).join(''); }
+  return { w, col, code: m[4] || '' }; }
+let cbSel = [], cbOpen = '';
+const cbKey = w => w.ref;
+const cbFmt = { od: w => `${String(w.od.toFixed(2)).replace('.', ',')} mm <small class="note">(${(w.odIn || w.od / 25.4).toFixed(3).replace('.', ',')} in)</small>`, wt: w => `${String((+w.wt).toFixed(1)).replace('.', ',')} g/m <small class="note">(${(+w.lb).toFixed(1).replace('.', ',')} lb/1000 ft)</small>` };
+function cbRows(){ const q = nrm($('#cbQ').value.trim()), mk = $('#cbMk').value, ty = $('#cbTy').value, aw = $('#cbAwg').value, W = q.split(/\s+/).filter(Boolean);
+  return CB_ALL.filter(w => (!mk || w.fam === mk) && (!ty || w.type === ty) && (!aw || String(w.awg) === aw) && (!W.length || W.every(x => nrm([w.ref, w.mil, w.mk, w.fam, w.type, w.name, w.cond, w.awg + 'awg', w.jk].join(' ')).includes(x)))); }
+function renderCABLE(){
+  const dec = cbDecode($('#cbQ').value.trim()); const box = $('#cbDec');
+  if (dec && dec.err) { box.hidden = false; box.className = 'warns'; box.innerHTML = esc(dec.err); }
+  else if (dec) { const w = dec.w; box.hidden = false; box.className = 'okline'; box.innerHTML = `<b>${esc($('#cbQ').value.trim().toUpperCase())}</b> = ${esc(w.fam)} · ${esc(w.name)} · ${esc(w.cond)} · ${w.awg} AWG${dec.col ? ` · couleur ${esc(dec.col)} (${dec.code})` : ''}${w.mil ? ` · équivalent <b>${esc(w.mil)}${dec.code ? '-' + dec.code : ''}</b>` : ''} <button type="button" class="btn small" data-cbadd="${esc(w.ref)}">${cbSel.includes(w.ref) ? '✓ Dans la comparaison' : '+ Comparer'}</button>`; }
+  else box.hidden = true;
+  const R = dec && dec.w ? CB_ALL.filter(w => w.ref === dec.w.ref) : cbRows(), N = R.length;
+  $('#cbCount').textContent = `${N} référence${N > 1 ? 's' : ''}${N > 80 ? ' · affine la recherche (80 premières affichées)' : ''}`;
+  $('#cbList').innerHTML = R.slice(0, 80).map(w => { const on = cbSel.includes(w.ref), op = cbOpen === w.ref;
+    return `<tr class="gaprow${op ? ' open' : ''}" data-cbrow="${esc(w.ref)}"><td><label class="cbchk" title="Comparer"><input type="checkbox" data-cbsel="${esc(w.ref)}"${on ? ' checked' : ''}${!on && cbSel.length >= 3 ? ' disabled' : ''}></label></td>
+      <td><b>${esc(w.ref)}</b>${w.mil ? `<span class="sub">${esc(w.mil)}</span>` : ''}</td><td>${esc(w.mk)}<span class="sub">${esc(w.fam)}</span></td><td>${esc(w.name)}</td><td class="num">${w.awg}</td><td class="num">${String(w.od.toFixed(2)).replace('.', ',')} mm</td><td class="num">${String((+w.wt).toFixed(1)).replace('.', ',')} g/m</td><td class="num">${w.temp} °C</td></tr>
+      ${op ? `<tr class="gapdet"><td colspan="8">${cbDetail(w)}</td></tr>` : ''}`; }).join('') || '<tr><td colspan="8" class="note" style="padding:16px">Aucune référence. Essaie un autre mot (ex. 22 AWG, cat6a, M22759/34, argenté…).</td></tr>';
+  renderCbCmp(); autoLabel($('[data-page=cable]'));
+}
+function cbSpecs(w){ return [
+  ['Fabricant', `${esc(w.mk)} · ${esc(w.fam)}`], ['Type', `${esc(w.type)} — ${esc(w.name)}`], ['Norme MIL', w.mil ? esc(w.mil) : '—'], ['Conducteur', esc(w.cond || '—')], ['AWG', w.awg + (w.csa ? ` <small class="note">(${String(w.csa).replace('.', ',')} mm²)</small>` : '')],
+  ['Toronnage', w.str ? w.str + ' mm' : '—'], ['Isolant / gaine', esc(w.ins || w.jk || '—')], ['Blindage', esc(w.shield || (w.type === 'Câble blindé' ? 'Tresse' : w.type === 'Données' ? 'Oui' : '—'))],
+  ['Ø extérieur', cbFmt.od(w) + (w.omax ? ' <small class="note">max</small>' : '')], ['Poids', cbFmt.wt(w)], ['Température', `${w.tmin != null ? w.tmin + ' à +' : 'jusqu’à '}${w.temp} °C`], ['Tension', w.v ? w.v + ' V' : '—'],
+  ['Résistance max', w.res ? `${String(w.res).replace('.', ',')} Ω/1000 ft <small class="note">(${String((w.res * 3.281).toFixed(1)).replace('.', ',')} Ω/km)</small>` : '—'], ['Impédance', w.z ? w.z + ' Ω' : '—'], ['Vitesse de propagation', w.vop ? w.vop + ' %' : '—'],
+  ['Pertes à 100 MHz', w.il ? `${String(w.il).replace('.', ',')} dB / 30 m` : '—'], ['Rayon de courbure min', w.bend ? `${String(w.bend).replace('.', ',')} mm` : '—'], ['Longueur max', w.len ? w.len + ' m' : '—'], ['Source', `<small class="note">${esc(w.src)}</small>`]]; }
+function cbDetail(w){ return `<div class="cbdl">${cbSpecs(w).filter(([, v]) => v !== '—').map(([a, b]) => `<div class="k">${a}</div><div class="v">${b}</div>`).join('')}</div>`; }
+function renderCbCmp(){ const S = cbSel.map(r => CB_ALL.find(w => w.ref === r)).filter(Boolean), el = $('#cbCmp');
+  $('#cbTray').hidden = !S.length; $('#cbTrayTxt').textContent = S.length ? `${S.length} / 3 : ${S.map(w => w.ref).join(' · ')}` : '';
+  if (S.length < 2) { el.innerHTML = S.length ? '<p class="note" style="margin:0">Choisis encore une ou deux références (case à cocher) pour comparer.</p>' : '<p class="note" style="margin:0">Coche 2 ou 3 références dans la liste (ou tape une référence complète puis « + Comparer »).</p>'; return; }
+  const num = { od: w => w.od, wt: w => +w.wt, temp: w => w.temp, il: w => w.il, res: w => w.res, bend: w => w.bend };
+  const better = { od: 'min', wt: 'min', temp: 'max', il: 'min', res: 'min', bend: 'min' };
+  const rows = [['Fabricant', w => `${esc(w.mk)}<br><small class="note">${esc(w.fam)}</small>`], ['Type', w => esc(w.name)], ['Norme MIL', w => esc(w.mil || '—')], ['Conducteur', w => esc(w.cond || '—')], ['AWG', w => w.awg],
+    ['Ø extérieur', w => cbFmt.od(w), 'od'], ['Poids', w => cbFmt.wt(w), 'wt'], ['Température max', w => w.temp + ' °C', 'temp'], ['Tension', w => w.v ? w.v + ' V' : '—'], ['Isolant / gaine', w => esc(w.ins || w.jk || '—')],
+    ['Résistance max', w => w.res ? String(w.res).replace('.', ',') + ' Ω/1000 ft' : '—', 'res'], ['Impédance', w => w.z ? w.z + ' Ω' : '—'], ['Pertes à 100 MHz', w => w.il ? String(w.il).replace('.', ',') + ' dB/30 m' : '—', 'il'], ['Rayon de courbure', w => w.bend ? String(w.bend).replace('.', ',') + ' mm' : '—', 'bend'], ['Longueur max', w => w.len ? w.len + ' m' : '—']];
+  const cell = (w, f, k) => { let s = f(w); if (!k || !num[k](S[0]) || !num[k](w)) return s; const vals = S.map(num[k]).filter(v => v != null), best = better[k] === 'min' ? Math.min(...vals) : Math.max(...vals), v = num[k](w);
+    const d = w === S[0] ? '' : ` <small class="${(better[k] === 'min' ? v < num[k](S[0]) : v > num[k](S[0])) ? 'ppos' : v === num[k](S[0]) ? 'note' : 'pneg'}">${v === num[k](S[0]) ? '=' : (v > num[k](S[0]) ? '+' : '') + Math.round((v / num[k](S[0]) - 1) * 100) + ' %'}</small>`;
+    return `<span class="${new Set(vals).size > 1 && v === best ? 'cbbest' : ''}">${s}</span>${d}`; };
+  // résumé simple
+  const pick = (k, lbl) => { const vals = S.filter(w => num[k](w) != null); if (vals.length < 2 || new Set(vals.map(num[k])).size < 2) return ''; const b = vals.reduce((a, w) => (better[k] === 'min' ? num[k](w) < num[k](a) : num[k](w) > num[k](a)) ? w : a); return `<li><b>${lbl}</b> : ${esc(b.ref)}</li>`; };
+  el.innerHTML = `<ul class="cbsum">${pick('wt', 'Le plus léger')}${pick('od', 'Le plus fin')}${pick('temp', 'La meilleure tenue en température')}${pick('il', 'Le moins de pertes à 100 MHz')}</ul>
+    <div class="tablebox"><table class="hist cbcmp"><thead><tr><th></th>${S.map(w => `<th><b>${esc(w.ref)}</b> <button type="button" class="btn small" data-cbdel="${esc(w.ref)}" title="Retirer">✕</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.filter(([, f]) => S.some(w => String(f(w)).replace(/<[^>]+>/g, '').trim() !== '—')).map(([l, f, k]) => `<tr><td><b>${l}</b></td>${S.map(w => `<td>${cell(w, f, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="note" style="margin:8px 0 0">En vert : la meilleure valeur. Les % comparent à la 1ʳᵉ référence (${esc(S[0].ref)}).</p>`; }
+const cbPage = document.querySelector('[data-page="cable"]');
+['#cbQ', '#cbMk', '#cbTy', '#cbAwg'].forEach(s => $(s).addEventListener(s === '#cbQ' ? 'input' : 'change', () => { cbOpen = ''; renderCABLE(); }));
+cbPage.addEventListener('change', e => { const c = e.target.closest('[data-cbsel]'); if (!c) return; const r = c.dataset.cbsel; cbSel = c.checked ? [...new Set([...cbSel, r])].slice(0, 3) : cbSel.filter(x => x !== r); renderCABLE(); });
+cbPage.addEventListener('click', e => { const a = e.target.closest('[data-cbadd]'), d = e.target.closest('[data-cbdel]'), row = e.target.closest('[data-cbrow]');
+  if (a) { const r = a.dataset.cbadd; if (!cbSel.includes(r)) { if (cbSel.length >= 3) { saveState('Comparaison limitée à 3 références : retires-en une.'); return; } cbSel.push(r); } renderCABLE(); return; }
+  if (d) { cbSel = cbSel.filter(x => x !== d.dataset.cbdel); renderCABLE(); return; }
+  if (e.target.closest('#cbClear')) { cbSel = []; renderCABLE(); return; }
+  if (e.target.closest('#cbGoCmp')) { $('#cbCmpCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (row && !e.target.closest('label,input')) { cbOpen = cbOpen === row.dataset.cbrow ? '' : row.dataset.cbrow; renderCABLE(); } });
+$('#cbAwg').innerHTML = '<option value="">Tous AWG</option>' + [...new Set(CB_ALL.map(w => w.awg))].sort((a, b) => b - a).map(a => `<option value="${a}">${a} AWG</option>`).join('');
+$('#cbMk').innerHTML = '<option value="">Toutes les familles</option>' + [...new Set(CB_ALL.map(w => w.fam))].map(f => `<option>${esc(f)}</option>`).join('');
+
 /* ===================== Outil 10 : How to (aide didactique, recherche rapide) ===================== */
 const HK = s => `<kbd>${s}</kbd>`;
 const HOWTO = [
@@ -4700,6 +4844,11 @@ const HOWTO = [
   { t: 'Vaccins et rappels', kw: 'vaccin rappel date cocher', h: `<p>Coche tes vaccins et indique la date : le rappel est proposé (modifiable). Les rappels dépassés sont signalés.</p>` },
   { t: 'Infos locales d’une mission', kw: 'mission urgence ambassade hôpital local', h: `<p>Choisis la mission : numéro d’urgence local, ambassade et hôpital apparaissent au verso.</p>` },
   { t: 'Imprimer ou montrer la carte', kw: 'imprimer carte plein écran portefeuille', h: `<ul><li><b>Imprimer la carte</b> à 100 % (taille réelle), découpe, plie, plastifie.</li><li><b>Clique sur la carte</b> pour l’afficher en plein écran (pour la montrer depuis le téléphone).</li></ul>` } ] },
+ { id: 'cable', name: 'Câbles', ico: '〰', open: 'cable', intro: 'Retrouver les specs des câbles Raychem Spec 55 / 44, PIC et Gore, et en comparer 2 ou 3.', ch: [
+  { t: 'Trouver une référence', kw: 'câble cable référence chercher raychem 55a 44a pic gore awg filtre', h: `<ul><li>Tape une référence ou un mot-clé : <i>55A0811-22</i>, <i>M22759/34</i>, <i>RCN8966-24</i>, <i>E50424</i>, <i>cat6a</i>, <i>argenté</i>…</li><li>Filtre par famille, type (fil, paire torsadée, câble blindé, données) et AWG.</li><li><b>Clique sur une ligne</b> pour toutes les specs (diamètre, poids, température, conducteur, norme MIL, impédance, pertes…).</li></ul>` },
+  { t: 'Décoder une référence complète', kw: 'décoder référence couleur mil équivalent 55a0811-22-9 m22759', h: `<p>Tape la référence complète avec AWG et couleur, par ex. <b>55A0811-22-92</b> : l’app affiche famille, conducteur, AWG, couleur (9 = blanc, 2 = bande rouge…) et l’équivalent MIL (ici M22759/34-22-92). Une référence MIL (<i>M22759/34-22-9</i>, <i>M81044/12-20</i>) retrouve aussi la référence Raychem.</p>` },
+  { t: 'Comparer 2 ou 3 câbles', kw: 'comparer comparaison 2 3 références plus léger plus fin', h: `<ol><li>Coche la case <b>⇄</b> de 2 ou 3 références (ou « + Comparer » après une référence décodée).</li><li>Clique <b>Voir la comparaison</b> : tableau côte à côte, meilleure valeur en vert et écart en % par rapport à la 1ʳᵉ référence.</li><li>En haut : le plus léger, le plus fin, la meilleure tenue en température.</li></ol>` },
+  { t: 'D’où viennent les valeurs ?', kw: 'source catalogue fiche valeurs nominales vérifier', h: `<p>Valeurs nominales des catalogues fabricants (TE Raychem catalogue 1654025 Spec 55 et Spec 44, fiches PIC Wire &amp; Cable et GORE). Vérifie toujours la fiche officielle avant un achat ou une conception.</p>` } ] },
  { id: 'tb', name: 'Outils techniques', ico: '⚙', open: 'tbc', intro: 'Connecteurs, couples de serrage, balistique.', ch: [
   { t: 'Connecteurs', kw: 'connecteur d38999 8d 851 matrix sim ljt bin', h: `<p>Références D38999, 8D, 851, Matrix, SIM, LJT et décodage du code BIN.</p>` },
   { t: 'Couples de serrage', kw: 'couple serrage vis matière taille', h: `<p>Couples indicatifs selon la matière et la taille de vis.</p>` },
@@ -4708,7 +4857,7 @@ const HOWTO = [
   { t: 'Exporter', kw: 'exporter télécharger période mission documents', h: `<ol><li><b>Quoi exporter ?</b> (type de données).</li><li><b>Filtrer</b> : période (toutes, cette année, année passée, dates…) et mission.</li><li>Coche les documents puis <b>Télécharger</b>.</li></ol>` },
   { t: 'Importer', kw: 'importer fiches carnet excel sauvegarde json', h: `<p><b>⬆ Importer</b> : fiches Heures Mission (dossier ou fichiers), carnet de tir (Excel ou lignes collées), ou une sauvegarde .json.</p>` } ] }
 ];
-const HTOOL = s => ['cl','clm','cle','clc'].includes(s) ? 'cl' : ['mad','made','madm'].includes(s) ? 'mad' : ['sum','sumd'].includes(s) ? 'sum' : s === 'notes' ? 'notes' : s === 'tir' ? 'tir' : ['paie','paied'].includes(s) ? 'paie' : s === 'sante' ? 'sante' : s === 'exp' ? 'exp' : ['tbc','tbq','tbt'].includes(s) ? 'tb' : [0,1,3,4,'h'].includes(s) ? 'h' : 'start';
+const HTOOL = s => ['cl','clm','cle','clc'].includes(s) ? 'cl' : ['mad','made','madm'].includes(s) ? 'mad' : ['sum','sumd'].includes(s) ? 'sum' : s === 'notes' ? 'notes' : s === 'tir' ? 'tir' : ['paie','paied'].includes(s) ? 'paie' : s === 'sante' ? 'sante' : s === 'exp' ? 'exp' : ['tbc','tbq','tbt'].includes(s) ? 'tb' : s === 'cable' ? 'cable' : [0,1,3,4,'h'].includes(s) ? 'h' : 'start';
 let howFocus = '';
 function renderHOWTO(){
   $('#htToc').innerHTML = HOWTO.map(T => `<button type="button" class="chip" data-htgo="${T.id}"><span aria-hidden="true">${T.ico}</span> ${T.name}</button>`).join('');
@@ -4881,7 +5030,7 @@ function renderApps(){
   { const ms = [...st.mads].sort((a,b) => (b.updated||'').localeCompare(a.updated||''))[0]; $('#appMadStat').textContent = ms ? `${ms.title} : ${madTotals(ms).by.ok} / ${ms.rows.length} OK` : ''; }
   $('#appClStat').textContent = next ? `${next.title} : ${clItems(next).filter(i=>i.done).length} / ${clItems(next).length}` : '';
 }
-$('#appsGrid').addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (!b) return; if (b.dataset.app === 'heures') go('h'); if (b.dataset.app === 'cl') go('cl'); if (b.dataset.app === 'mad') go('mad'); if (b.dataset.app === 'sum') go('sum'); if (b.dataset.app === 'notes') go('notes'); if (b.dataset.app === 'tir') go('tir'); if (b.dataset.app === 'paie') go('paie'); if (b.dataset.app === 'exp') go('exp'); if (b.dataset.app === 'sante') go('sante'); if (b.dataset.app === 'howto') go('howto'); if (['tbc','tbq','tbt'].includes(b.dataset.app)) go(b.dataset.app); });
+$('#appsGrid').addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (!b) return; if (b.dataset.app === 'heures') go('h'); if (b.dataset.app === 'cl') go('cl'); if (b.dataset.app === 'mad') go('mad'); if (b.dataset.app === 'sum') go('sum'); if (b.dataset.app === 'notes') go('notes'); if (b.dataset.app === 'tir') go('tir'); if (b.dataset.app === 'paie') go('paie'); if (b.dataset.app === 'exp') go('exp'); if (b.dataset.app === 'sante') go('sante'); if (b.dataset.app === 'howto') go('howto'); if (b.dataset.app === 'cable') go('cable'); if (['tbc','tbq','tbt'].includes(b.dataset.app)) go(b.dataset.app); });
 $('#appsBtn').addEventListener('click', () => { flushNow(); go('apps'); });
 $('#finishBtn').addEventListener('click', () => { flushNow(); $('#homeBtn').click(); });
 { const l = document.createElement('link'); l.rel = 'icon'; l.href = $('#brandLogo').src; document.head.appendChild(l); }
@@ -4903,6 +5052,7 @@ function gsxRender(){
   for (const m of st.mads) { const rows = m.rows.filter(r => hit(r.desc, r.pn, r.box, r.dest)); if (hit(m.title, m.mission, m.ref, m.dest) || rows.length) out.push({ g: 'MAD', t: m.title || 'MAD', s: rows.length ? rows.slice(0, 2).map(r => [r.pn, r.desc].filter(Boolean).join(' – ')).join(' · ') : [m.mission, m.ref].filter(Boolean).join(' · '), go: () => { madId = m.id; go('madm'); } }); }
   for (const t of st.tirs) if (hit(t.arme, t.essai, t.exam, t.mission, t.rem)) out.push({ g: 'Carnet de tir', t: `${t.arme || '—'} · ${cps(t).toLocaleString('fr-BE')} cps`, s: [t.date && dFr(t.date), t.essai, t.mission].filter(Boolean).join(' · '), go: () => { go('tir'); const o = getTir(t.id); if (o) tirForm(o); } });
   for (const n of st.notes) if (hit(n.title, n.body, n.mission)) out.push({ g: 'Notes', t: n.title || (n.body || '').split('\n')[0].slice(0, 60) || 'Note', s: [n.date && dFr(n.date), n.mission, (n.body || '').replace(/\s+/g, ' ').slice(0, 90)].filter(Boolean).join(' · '), go: () => { go('notes'); noteQ = n.title || (n.body || '').slice(0, 20); $('#notesSearch').value = noteQ; renderNOTES(); } });
+  if (q.length >= 3) CB_ALL.filter(w => hit(w.ref, w.mil, w.name)).slice(0, 8).forEach(w => out.push({ g: 'Câbles', t: w.ref, s: `${w.mk} · ${w.name} · ${w.awg} AWG`, go: () => { go('cable'); $('#cbQ').value = w.ref; renderCABLE(); } }));
   HOWTO.forEach(T => T.ch.forEach((c, i) => { if (hit(T.name, c.t, c.kw)) out.push({ g: 'Aide (How to)', t: c.t, s: T.name, go: () => { go('howto'); htJump(T.id, i); } }); }));
   gsxItems = out.slice(0, 60); gsxSel = 0;
   if (!gsxItems.length) { R.innerHTML = '<div class="gsx-hint">Aucun résultat.</div>'; return; }
