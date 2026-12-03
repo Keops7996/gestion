@@ -3606,7 +3606,7 @@ function renderTIR(){
   const c = carnet();
   { const lim = new Date(); lim.setFullYear(lim.getFullYear() - 1); const L = lim.toISOString().slice(0, 10);
     const old = c.formations.filter(f => f.date && f.date < L); const el = $('#tirRem'); el.hidden = !old.length;
-    el.innerHTML = old.length ? `<b>Formation${old.length > 1 ? 's' : ''} de plus d’un an :</b>` + old.map(f => `<span>${esc(f.label)} (${dFr(f.date)})</span>`).join(' · ') : ''; }
+    el.innerHTML = old.length ? `<b>Rappel :</b> ${old.length > 1 ? 'ces formations ont été suivies' : 'cette formation a été suivie'} il y a plus d’un an — ` + old.map(f => `<span>« ${esc(f.label)} » le ${dFr(f.date)}</span>`).join(' · ') + `. Vérifie si un recyclage est nécessaire (dates modifiables dans l’en-tête du carnet).` : ''; }
   $('#tcName').textContent = [st.perso.nom, st.perso.prenom].filter(Boolean).join(' ') || '— (profil à compléter)';
   $('#tcMat').textContent = st.perso.matricule || '—'; $('#tcServ').textContent = st.perso.dept || '—';
   for (const el of $$('#tirHead [data-c]')) { const path = el.dataset.c.split('.'); let v = c; for (const p of path) v = v ? v[p] : ''; if (document.activeElement !== el) el.value = v || ''; }
