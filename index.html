@@ -4659,7 +4659,7 @@ function cardHTML(){
   const ver = `<div class="cside ver"><div class="chead">☎ CONTACTS <i>IN CASE OF EMERGENCY</i></div><div class="cbody">
     ${L('Contact 1', 'ICE 1', ct(S.c1n, S.c1l, S.c1t), 'big')}${L('Contact 2', 'ICE 2', ct(S.c2n, S.c2l, S.c2t), 'big')}
     ${L('Assistance 24/7', 'Travel assistance', [S.assn, S.asst, S.assp ? 'police ' + S.assp : ''].filter(Boolean).join(' · '), 'big')}
-    ${L('Mutuelle', 'Health insurance', [S.mutn, S.mutno].filter(Boolean).join(' · '))}${L('Carte EHIC', 'EHIC', [S.ehic, S.ehicv ? 'exp. ' + S.ehicv : ''].filter(Boolean).join(' · '))}
+    ${L('Mutuelle', 'Health insurance', [S.mutn, S.mutno].filter(Boolean).join(' · '))}
     ${L('Hospitalisation', 'Hospital insurance', S.hosp)}${L('Médecin', 'GP', [S.medn, S.medt].filter(Boolean).join(' · '))}
     ${mi ? `<div class="cmis">${L('Mission', 'Mission', [mm && mm.name, mi.pays || (mm && mm.pays)].filter(Boolean).join(' · '))}${L('Urgences', 'Emergency', mi.urg, 'big')}${L('Ambassade', 'Embassy', mi.amb)}${L('Hôpital', 'Hospital', mi.hop)}</div>` : ''}
   </div></div>`;
