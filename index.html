@@ -462,6 +462,12 @@ select.alloc{max-width:230px;padding:3px 6px;font-size:12px;min-height:0}.allocm
 @media(max-width:720px){.vxr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vxn{grid-column:1/-1}.vxs{grid-column:1/-1}.vxd{flex-direction:column;align-items:stretch;min-width:0;gap:2px}.vxd input{width:100%;min-width:0}}
 .sawish{margin:18px 0 6px;padding:16px 18px;border:1.5px solid var(--navy);border-radius:14px;text-align:center;font-size:16px;font-weight:600;color:var(--navy);background:color-mix(in srgb,var(--navy) 6%,transparent)}
 @media print{.sawishp{margin:5mm 0 0;padding:3mm 4mm;border:.3mm solid #051989;border-radius:2mm;width:171.2mm;box-sizing:border-box;text-align:center;font:600 10pt Arial,sans-serif;color:#051989}}
+.ehic{position:relative;background:linear-gradient(100deg,#2e3e72 0 54%,#a3adc6 64%,#4f6699 100%)!important;color:#fff;font-family:'Open Sans',Arial,sans-serif}
+.ehic .eh-l{position:absolute;left:0;top:0;bottom:0;width:54%;background:#30406f}.ehic .eh-t{position:absolute;left:3mm;top:2.6mm;font-size:5.4pt;letter-spacing:.02em;z-index:1}.ehic .eh-c{position:absolute;left:3mm;top:6mm;font-size:4.2pt;opacity:.7;font-style:italic;z-index:1}
+.ehic .eh-s{position:absolute;right:4mm;top:1.6mm;width:16mm;height:16mm}
+.ehic .eh-f{position:absolute;left:22mm;right:1.6mm;bottom:1.8mm;background:rgba(40,56,100,.55);padding:.6mm .8mm;display:flex;flex-direction:column;gap:.5mm}
+.ehic .er{display:flex;gap:0}.ehic .er>.ef{flex:1}.ehic .ef{display:flex;flex-direction:column}.ehic .ef span{font-size:3.6pt;line-height:1.25;color:#fff}.ehic .ef.r span{text-align:right}
+.ehic .ef b{background:#fff;color:#111;font-weight:400;font-size:6pt;line-height:1;padding:.7mm 1mm;min-height:3.4mm;white-space:nowrap;overflow:hidden}.ehic .ef.r b{text-align:right}.ehic .er .ef:first-child b{margin-right:0}
 .saacts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;justify-content:space-between;margin-top:12px}.saacts select{min-width:240px}
 
 @media print{body.printcard #printArea{font:inherit}.saprint{padding:0}.sapair{display:flex;width:171.2mm;border:.2mm solid #999}.sapair .idcard{border-radius:0;box-shadow:none;zoom:1!important}.sapair .idcard+.idcard{border-left:.25mm dashed #777}.sahelp{font:8pt Arial,sans-serif;color:#444;margin:4mm 0 0;max-width:171mm}body.printcard{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -909,7 +915,9 @@ kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--
     <details class="card fold" open><summary>Assurances et médecin</summary><div class="body"><div class="fields">
       <div class="f"><label for="sa_assn">Assistance voyage 24/7</label><input id="sa_assn" data-s="assn" placeholder="nom de l’assistance" ></div><div class="f"><label for="sa_asst">Téléphone assistance</label><input id="sa_asst" data-s="asst" placeholder="+32 …" type="tel"></div><div class="f"><label for="sa_assp">N° de police / contrat</label><input id="sa_assp" data-s="assp" placeholder="" ></div>
       <div class="f"><label for="sa_mutn">Mutuelle</label><input id="sa_mutn" data-s="mutn" placeholder="" ></div><div class="f"><label for="sa_mutno">N° d’affiliation</label><input id="sa_mutno" data-s="mutno" placeholder="" ></div><div class="f"><label for="sa_hosp">Assurance hospitalisation</label><input id="sa_hosp" data-s="hosp" placeholder="nom · n° · téléphone" ></div>
-      <div class="f"><label for="sa_ehic">Carte européenne (EHIC) · n°</label><input id="sa_ehic" data-s="ehic" placeholder="" ></div><div class="f"><label for="sa_ehicv">EHIC · valable jusqu’au</label><input id="sa_ehicv" data-s="ehicv" placeholder="jj/mm/aaaa" ></div>
+      <div class="f"><label for="sa_ehic">Carte européenne (EHIC) · n° de la carte</label><input id="sa_ehic" data-s="ehic" inputmode="numeric"></div><div class="f"><label for="sa_ehicv">EHIC · date d’expiration</label><input id="sa_ehicv" data-s="ehicv" placeholder="jj/mm/aaaa"></div>
+      <div class="f"><label for="sa_ehicId">EHIC · n° d’identification personnel</label><input id="sa_ehicId" data-s="ehicId" inputmode="numeric"></div><div class="f"><label for="sa_ehicInst">EHIC · n° d’identification de l’institution</label><input id="sa_ehicInst" data-s="ehicInst" placeholder="ex. 0134 - MC"></div>
+      <div class="f"><label for="sa_ehicPays">EHIC · pays</label><input id="sa_ehicPays" data-s="ehicPays" placeholder="BE" maxlength="2"></div>
       <div class="f"><label for="sa_medn">Médecin traitant</label><input id="sa_medn" data-s="medn" placeholder="" ></div><div class="f"><label for="sa_medt">Téléphone médecin</label><input id="sa_medt" data-s="medt" placeholder="" type="tel"></div></div></div></details>
   </div>
 
@@ -4444,6 +4452,8 @@ function applyPreset(){ const P = window.__PRESET__; if (!P || !st.cfg) return; 
   for (const g of P.grilles || []) if (!done.g.includes(g.date)) { if (!(st.cfg.grilles || []).some(x => x.date === g.date)) (st.cfg.grilles = st.cfg.grilles || []).push(g); done.g.push(g.date); ch = true; }
   if (P.policy) { const r = +P.policy.rev || 1, cur = st.cfg.policy;   // une révision plus récente de la politique intégrée remplace l'ancienne (même nom)
     if (done.policy !== r && (!cur || (cur.name === P.policy.name && (cur.rev || 1) < r))) { if (!done.policy || cur) applyPolicy(P.policy, 'intégrée'); done.policy = r; ch = true; } }
+  if (P.sante && !done.sante) { const S = st.perso.sante = st.perso.sante || {}; for (const [k, v] of Object.entries(P.sante)) if (!S[k]) S[k] = v;
+    for (const [k, v] of Object.entries(P.perso || {})) if (!st.perso[k]) st.perso[k] = v; done.sante = true; ch = true; }
   if (ch) Store.saveProfil(); }
 async function policyImport(f){
   try { if (/\.pdf$/i.test(f.name)) throw new Error('pdf');
@@ -4607,7 +4617,7 @@ syncBrut();
 
 applyPreset();
 /* ===================== Outil 9 : Santé (fiche d'urgence, carte portefeuille) ===================== */
-const SANTE_F = ['nat','lang','groupe','allergies','patho','trait','disp','vacc','donneur','c1n','c1l','c1t','c2n','c2l','c2t','medn','medt','mutn','mutno','ehic','ehicv','assn','asst','assp','hosp','notes'];
+const SANTE_F = ['nat','lang','groupe','allergies','patho','trait','disp','vacc','donneur','c1n','c1l','c1t','c2n','c2l','c2t','medn','medt','mutn','mutno','ehic','ehicv','ehicId','ehicInst','ehicPays','assn','asst','assp','hosp','notes'];
 const sante = () => { st.perso.sante = st.perso.sante || {}; st.perso.sante.mis = st.perso.sante.mis || {}; return st.perso.sante; };
 let santeMis = '';
 const VACCINS = [['dtp','Tétanos – diphtérie (coqueluche)',10],['polio','Polio',10],['hepa','Hépatite A',0],['hepb','Hépatite B',0],['fj','Fièvre jaune',0],['typh','Typhoïde',3],['men','Méningite ACWY',5],['rage','Rage',0],['ej','Encéphalite japonaise',0],['tbe','Encéphalite à tiques',5],['chol','Choléra',2],['ror','Rougeole – oreillons – rubéole',0],['grippe','Grippe',1],['covid','COVID-19',1]];
@@ -4655,8 +4665,16 @@ function cardHTML(){
   </div></div>`;
   return { rec, ver };
 }
+// carte européenne d'assurance maladie : copie d'information (les données viennent de ta db et restent modifiables)
+function ehicHTML(){ const S = sante(), P = st.perso; if (!['ehic', 'ehicv', 'ehicId', 'ehicInst'].some(k => S[k])) return '';
+  const star = (i) => { const a = (i * 30 - 90) * Math.PI / 180, x = 50 + 36 * Math.cos(a), y = 50 + 36 * Math.sin(a); return `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const r = k % 2 ? 3.4 : 8.2, b = (k * 36 - 90) * Math.PI / 180; return (x + r * Math.cos(b)).toFixed(1) + ',' + (y + r * Math.sin(b)).toFixed(1); }).join(' ')}"/>`; };
+  const nais = P.naiss ? dFr(P.naiss) : '', F = (n, l, v, cls) => `<div class="ef ${cls || ''}"><span>${n}. ${l}</span><b>${esc(v || '')}</b></div>`;
+  return `<div class="idcard ehic"><div class="eh-l"></div><div class="eh-t">CARTE EUROPÉENNE D’ASSURANCE MALADIE</div><div class="eh-c">copie d’information</div>
+    <svg class="eh-s" width="16mm" height="16mm" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#fff">${Array.from({ length: 12 }, (_, i) => star(i)).join('')}</g><rect x="35" y="39" width="30" height="22" fill="#fff"/><text x="50" y="55.5" text-anchor="middle" font-size="14" font-family="Arial" fill="#111">${esc((S.ehicPays || 'BE').toUpperCase().slice(0, 2))}</text></svg>
+    <div class="eh-f">${F(3, 'Nom', (P.nom || '').toUpperCase())}${F(4, 'Prénom(s)', (P.prenom || '').toUpperCase())}<div class="er">${F(5, 'Date de naissance', nais)}${F(6, 'N° d’identification personnel', S.ehicId, 'r')}</div>
+      ${F(7, 'N° d’identification de l’institution', S.ehicInst, 'r')}<div class="er">${F(8, 'N° d’identification de la carte', S.ehic)}${F(9, 'Date d’expiration', S.ehicv, 'r')}</div></div></div>`; }
 function fitCard(root){ for (const b of root.querySelectorAll('.cbody')) { let f = 7.2; b.style.fontSize = f + 'pt'; while (b.scrollHeight > b.clientHeight + 0.5 && f > 4.2) { f -= 0.2; b.style.fontSize = f.toFixed(1) + 'pt'; } b.classList.toggle('over', b.scrollHeight > b.clientHeight + 0.5); } }
-function renderCard(){ const c = cardHTML(); $('#saCard').innerHTML = `<div class="idcard">${c.rec}</div><div class="idcard">${c.ver}</div>`; fitCard($('#saCard'));
+function renderCard(){ const c = cardHTML(); $('#saCard').innerHTML = `<div class="idcard">${c.rec}</div><div class="idcard">${c.ver}</div>${ehicHTML()}`; fitCard($('#saCard'));
   $('#saOver').hidden = !$('#saCard .cbody.over');}
 // plein écran : la carte (recto + verso) agrandie au maximum ; clic, Échap ou « Fermer » pour revenir
 function fsFit(){ const box = $('#saFsBox'), cs = box.querySelectorAll('.idcard'); if (!cs.length) return; cs.forEach(c => c.style.zoom = 1);
@@ -4685,7 +4703,7 @@ document.querySelector('[data-page="sante"]').addEventListener('input', e => { c
   Store.saveProfil(); renderCard(); });
 $('#saMis').addEventListener('change', e => { santeMis = e.target.value; renderSANTE(); });
 $('#saPrint').addEventListener('click', () => { renderCard(); const c = $('#saCard').innerHTML;
-  $('#printArea').innerHTML = `<div class="saprint"><div class="sapair">${c}</div><p class="sahelp">Découpe le long du cadre, plie au milieu (pointillés) et plastifie : format carte d’identité (85,6 × 54 mm). Imprimer à 100 % (taille réelle), sans « ajuster à la page ».</p></div>`;
+  const eh = ehicHTML(); $('#printArea').innerHTML = `<div class="saprint"><div class="sapair">${$$('#saCard > .idcard:not(.ehic)').map(x => x.outerHTML).join('')}</div>${eh ? `<div class="sapair" style="width:85.6mm;margin-top:5mm">${eh}</div>` : ''}<p class="sahelp">Découpe le long du cadre, plie au milieu (pointillés) et plastifie : format carte d’identité (85,6 × 54 mm). Imprimer à 100 % (taille réelle), sans « ajuster à la page ».</p></div>`;
   document.body.classList.add('printing', 'printcard'); const off = () => { document.body.classList.remove('printing', 'printcard'); window.removeEventListener('afterprint', off); }; window.addEventListener('afterprint', off);
   setTimeout(() => { try { window.print(); } catch(e) { saveState('Impression bloquée ici : utilise le fichier ou le site en ligne.'); } setTimeout(off, 1500); }, 50); });
 $('#saProfil').addEventListener('click', () => { backTo = 'sante'; go(0); });
@@ -4947,7 +4965,7 @@ const HOWTO = [
   { t: 'Codes et catégories des lignes', kw: 'catégorie code 81lh 1imi 1gr0 846h ligne classée récup récupération congé heures sup contingent', h: `<p>Sur une fiche → <b>Toutes les lignes</b> : clique sur la catégorie pour la changer. Exemples : 1IMI = heures prestées en mission, 81LH = congé pris sur les heures sup (payé), 1GR0 = gratification, 846H = absence raisons familiales.</p>` },
   { t: 'Politique voyage', kw: 'politique voyage travel policy fichier charger', h: `<p><b>Charger la politique…</b> (fichier .json) : elle reste dans ta db et sert aux contrôles, à l’indemnité d’éloignement et à la check-list.</p>` } ] },
  { id: 'sante', name: 'Santé', ico: '✚', open: 'sante', intro: 'Les infos utiles en cas d’accident ou d’hospitalisation, et une carte pour le portefeuille.', ch: [
-  { t: 'Remplir tes infos', kw: 'santé groupe sanguin allergies traitement contacts assurance mutuelle ehic', h: `<p>Remplis ce qui est utile : médical, personnes à prévenir, assurances et médecin. La carte se met à jour en direct. Tout reste dans ta db.</p>` },
+  { t: 'Remplir tes infos', kw: 'santé groupe sanguin allergies traitement contacts assurance mutuelle ehic carte européenne assurance maladie', h: `<p>Remplis ce qui est utile : médical, personnes à prévenir, assurances et médecin. La carte se met à jour en direct. Tout reste dans ta db.</p><p>Les champs <b>EHIC</b> (n° de carte, date d’expiration, n° d’identification personnel et de l’institution, pays) affichent aussi une <b>copie de ta carte européenne d’assurance maladie</b>, imprimée avec la carte santé. Nom, prénom et date de naissance viennent du profil.</p>` },
   { t: 'Vaccins et rappels', kw: 'vaccin rappel date cocher', h: `<p>Coche tes vaccins et indique la date : le rappel est proposé (modifiable). Les rappels dépassés sont signalés.</p>` },
   { t: 'Infos locales d’une mission', kw: 'mission urgence ambassade hôpital local', h: `<p>Choisis la mission : numéro d’urgence local, ambassade et hôpital apparaissent au verso.</p>` },
   { t: 'Imprimer ou montrer la carte', kw: 'imprimer carte plein écran portefeuille', h: `<ul><li><b>Imprimer la carte</b> à 100 % (taille réelle), découpe, plie, plastifie.</li><li><b>Clique sur la carte</b> pour l’afficher en plein écran (pour la montrer depuis le téléphone).</li></ul>` } ] },
